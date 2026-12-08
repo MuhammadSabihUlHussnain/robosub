@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System | Southern Miss Robotics - AUV</title>
+  <meta name="description" content="The Test Tank: colours, type, components and motion rules for the Southern Miss Robotics - AUV website.">
+  <link rel="icon" type="image/png" href="assets/usm-robotics-favicon.png">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="CSS/tokens.css?v=ds-3">
+  <link rel="stylesheet" href="CSS/base.css?v=ds-3">
+  <link rel="stylesheet" href="CSS/components.css?v=ds-3">
+  <link rel="stylesheet" href="CSS/pages/design-system.css?v=ds-3">
+  <script type="module" src="js/site.js?v=ds-3"></script>
+  <script type="module" src="js/pages/design-system.js?v=ds-3"></script>
+</head>
+<body>
+  <a class="ds-skip" href="#main">Skip to content</a>
+  <header class="ds-header">
+    <div class="ds-header__inner ds-container">
+      <a class="ds-brand" href="index.html" aria-label="Southern Miss Robotics - AUV, home">
+        <img class="ds-brand__mark" src="assets/usm-robotics-mark.png" alt="" width="48" height="48">
+        <span class="ds-brand__text"><span class="ds-brand__kicker">Southern Miss</span><span class="ds-brand__name">Robotics - AUV</span></span>
+      </a>
+      <nav class="ds-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="team.html">Team Members</a>
+        <a href="robosub.html">RoboSub</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="dsg-hero ds-container" aria-labelledby="dsg-title">
+      <h1 id="dsg-title">The Test Tank</h1>
+      <p class="t-lede">The design system of the Southern Miss Robotics - AUV website. The pages read like instruments in a night pool: navy water, one aqua signal, hairlines, ticks and readouts. Everything here is live code from the site's own files, so what you see is what the pages use.</p>
+      <nav class="dsg-toc" aria-label="On this page">
+        <a class="ds-chip" href="#colour">Colour</a>
+        <a class="ds-chip" href="#type">Type</a>
+        <a class="ds-chip" href="#space">Space and shape</a>
+        <a class="ds-chip" href="#components">Components</a>
+        <a class="ds-chip" href="#motion">Motion</a>
+        <a class="ds-chip" href="#rules">Rules</a>
+        <a class="ds-chip" href="#build">Build a page</a>
+      </nav>
+    </section>
+
+    <section class="dsg-block ds-container" id="colour" aria-labelledby="colour-h">
+      <h2 id="colour-h">Colour</h2>
+      <p class="t-body">One palette, fixed by the team. Navy is the water and every surface. Aqua is the only signal: live state, the primary action, the active page. Gold belongs to sponsors and pool lane ropes, nothing else. Pages use the semantic names, never raw hex.</p>
+      <div class="dsg-swatches">
+        <div class="dsg-swatch"><div class="dsg-swatch__chip" style="background:#04101b"></div><div class="dsg-swatch__meta"><strong>Abyss Navy</strong><code>--surface-deep · #04101b</code><span>Video wells, page foot, deepest layer.</span></div></div>
+        <div class="dsg-swatch"><div class="dsg-swatch__chip" style="background:#061827"></div><div class="dsg-swatch__meta"><strong>Night Pool Navy</strong><code>--surface · #061827</code><span>The page ground.</span></div></div>
+        <div class="dsg-swatch"><div class="dsg-swatch__chip" style="background:#0b2239"></div><div class="dsg-swatch__meta"><strong>Panel Navy</strong><code>--surface-raised · #0b2239</code><span>Panels, cards, raised layers.</span></div></div>
+        <div class="dsg-swatch"><div class="dsg-swatch__chip" style="background:#2b3f54"></div><div class="dsg-swatch__meta"><strong>Drafting Slate</strong><code>--surface-cad · #2b3f54</code><span>Only behind CAD renders, on the grid.</span></div></div>
+        <div class="dsg-swatch"><div class="dsg-swatch__chip" style="background:#00d4ff"></div><div class="dsg-swatch__meta"><strong>Signal Aqua</strong><code>--signal · #00d4ff</code><span>Live state, primary action, active page.</span></div></div>
+        <div class="dsg-swatch"><div class="dsg-swatch__chip" style="background:#367cff"></div><div class="dsg-swatch__meta"><strong>Deep Lamp Blue</strong><code>--light-secondary · #367cff</code><span>Secondary light in backgrounds and charts.</span></div></div>
+        <div class="dsg-swatch"><div class="dsg-swatch__chip" style="background:#ffc72c"></div><div class="dsg-swatch__meta"><strong>Lane Rope Gold</strong><code>--sponsor · #ffc72c</code><span>Sponsors and lane ropes only.</span></div></div>
+        <div class="dsg-swatch"><div class="dsg-swatch__chip" style="background:#f5fbff"></div><div class="dsg-swatch__meta"><strong>Ice White</strong><code>--text · #f5fbff</code><span>Headings and body text.</span></div></div>
+        <div class="dsg-swatch"><div class="dsg-swatch__chip" style="background:#b8c9d7"></div><div class="dsg-swatch__meta"><strong>Mist</strong><code>--text-muted · #b8c9d7</code><span>Paragraphs, captions.</span></div></div>
+        <div class="dsg-swatch"><div class="dsg-swatch__chip" style="background:#7f97ab"></div><div class="dsg-swatch__meta"><strong>Depth Grey</strong><code>--text-dim · #7f97ab</code><span>Readout labels only (6:1 on navy).</span></div></div>
+      </div>
+    </section>
+
+    <section class="dsg-block ds-container" id="type" aria-labelledby="type-h">
+      <h2 id="type-h">Type</h2>
+      <p class="t-body">Inter, self-hosted, one family for everything. Display weight 800 set tight; body 400 at a 65-character measure. Readouts are measurements in tabular figures, not labels above headings.</p>
+      <div class="dsg-type-row"><span class="dsg-token">--step-display</span><p class="t-display">From first test</p></div>
+      <div class="dsg-type-row"><span class="dsg-token">--step-headline</span><p class="t-headline">Pool testing in motion</p></div>
+      <div class="dsg-type-row"><span class="dsg-token">--step-title</span><p class="t-title">Electronics bring-up</p></div>
+      <div class="dsg-type-row"><span class="dsg-token">--step-lede</span><p class="t-lede">We are building an autonomous underwater robot through mechanical design, electronics integration, software development, and pool-based validation.</p></div>
+      <div class="dsg-type-row"><span class="dsg-token">--step-body</span><p class="t-body">We connected ESCs, thrusters, power, and control hardware on the bench before trusting the system in water.</p></div>
+      <div class="dsg-type-row"><span class="dsg-token">--step-readout</span><p class="ds-readout"><span class="ds-readout__label">Phase</span><span class="ds-readout__value">07 / 08</span></p></div>
+    </section>
+
+    <section class="dsg-block ds-container" id="space" aria-labelledby="space-h">
+      <h2 id="space-h">Space and shape</h2>
+      <p class="t-body">A 4px base. Tight inside a group, generous between groups, more space above a heading than below it. Corners are gentle on frames and panels and fully round on controls.</p>
+      <div class="dsg-scale" aria-label="Spacing scale">
+        <div class="dsg-scale__row"><span class="dsg-token">--space-2 · 8px</span><span class="dsg-scale__bar" style="width:0.5rem"></span></div>
+        <div class="dsg-scale__row"><span class="dsg-token">--space-4 · 16px</span><span class="dsg-scale__bar" style="width:1rem"></span></div>
+        <div class="dsg-scale__row"><span class="dsg-token">--space-5 · 24px</span><span class="dsg-scale__bar" style="width:1.5rem"></span></div>
+        <div class="dsg-scale__row"><span class="dsg-token">--space-6 · 32px</span><span class="dsg-scale__bar" style="width:2rem"></span></div>
+        <div class="dsg-scale__row"><span class="dsg-token">--space-7 · 48px</span><span class="dsg-scale__bar" style="width:3rem"></span></div>
+        <div class="dsg-scale__row"><span class="dsg-token">--space-8 · 72px</span><span class="dsg-scale__bar" style="width:4.5rem"></span></div>
+        <div class="dsg-scale__row"><span class="dsg-token">--section-gap</span><span class="dsg-scale__bar" style="width:var(--section-gap)"></span></div>
+        <div class="dsg-scale__row"><span class="dsg-token">--radius-md · 12px</span><span class="dsg-scale__bar" style="width:6rem;height:2.5rem;border-radius:var(--radius-md)"></span></div>
+        <div class="dsg-scale__row"><span class="dsg-token">--radius-lg · 18px</span><span class="dsg-scale__bar" style="width:6rem;height:2.5rem;border-radius:var(--radius-lg)"></span></div>
+        <div class="dsg-scale__row"><span class="dsg-token">--radius-pill</span><span class="dsg-scale__bar" style="width:6rem;height:2.5rem;border-radius:var(--radius-pill)"></span></div>
+      </div>
+    </section>
+
+    <section class="dsg-block ds-container" id="components" aria-labelledby="components-h">
+      <h2 id="components-h">Components</h2>
+      <p class="t-body">Each component has one job. Hover, focus and pressed states are part of the component, not left to the page.</p>
+      <div class="dsg-specimens">
+        <div class="dsg-specimen">
+          <h3>Buttons</h3>
+          <div class="ds-actions">
+            <a class="ds-btn ds-btn--primary" href="#components">Explore the robot</a>
+            <a class="ds-btn" href="#components">Support the team</a>
+          </div>
+          <div class="ds-actions">
+            <a class="ds-btn ds-btn--sponsor" href="#components">Email us about sponsorship</a>
+            <a class="ds-btn ds-btn--ghost" href="#components">Read the build story <span data-icon="arrowRight"></span></a>
+          </div>
+          <p>Primary: one per view. Sponsor gold: only on the Sponsors page. Ghost: inline next steps.</p>
+        </div>
+        <div class="dsg-specimen">
+          <h3>Readouts and chips</h3>
+          <div class="ds-actions">
+            <span class="ds-readout"><span class="ds-readout__label">Phase</span><span class="ds-readout__value">07 / 08</span></span>
+            <span class="ds-readout ds-readout--boxed"><span class="ds-readout__label">Clip</span><span class="ds-readout__value">0:32</span></span>
+          </div>
+          <div class="ds-segmented" role="group" aria-label="View" data-demo="segmented">
+            <button class="ds-chip" type="button" aria-pressed="true">Iso</button>
+            <button class="ds-chip" type="button" aria-pressed="false">Front</button>
+            <button class="ds-chip" type="button" aria-pressed="false">Angle</button>
+          </div>
+          <p>Readouts carry measurements. The segmented control switches one view at a time.</p>
+        </div>
+        <div class="dsg-specimen">
+          <h3>Measured frame</h3>
+          <figure>
+            <div class="ds-frame dsg-frame-demo"><img src="assets/images/web/roadmap_12_final_robot_pool_front.jpg" alt="The current robot on the pool deck" loading="lazy"></div>
+            <figcaption class="ds-caption"><strong>Current build</strong> Crop marks sit just inside every photo frame.</figcaption>
+          </figure>
+        </div>
+        <div class="dsg-specimen">
+          <h3>Drafting grid</h3>
+          <div class="ds-grid-bg dsg-grid-demo"><img src="assets/images/web/cad/full.png" alt="CAD render of the current robot" loading="lazy"></div>
+          <p>CAD renders always sit on the grid in Drafting Slate.</p>
+        </div>
+        <div class="dsg-specimen dsg-specimen--wide">
+          <h3>Scrubber</h3>
+          <div class="ds-scrubber" data-demo="scrubber">
+            <label class="visually-hidden" for="dsg-range">Build phase</label>
+            <input class="ds-range" id="dsg-range" type="range" min="0" max="3" step="1" value="3">
+            <div class="ds-ticks" aria-hidden="true"></div>
+            <ol class="ds-scrubber__stops">
+              <li class="ds-scrubber__stop" style="--at:0"><button type="button" data-value="0">1 First water test</button></li>
+              <li class="ds-scrubber__stop" style="--at:0.3333"><button type="button" data-value="1">2 PVC prototype</button></li>
+              <li class="ds-scrubber__stop" style="--at:0.6667"><button type="button" data-value="2">3 Electronics</button></li>
+              <li class="ds-scrubber__stop" style="--at:1" aria-current="step"><button type="button" data-value="3">4 Current build</button></li>
+            </ol>
+          </div>
+          <p>A native range (keyboard and screen readers work by default) set on a tick ruler with labelled stops.</p>
+        </div>
+        <div class="dsg-specimen dsg-specimen--wide">
+          <h3>Video player</h3>
+          <div class="ds-video dsg-video-demo" data-ds="video" data-state="idle">
+            <video preload="none" playsinline poster="assets/videos/wet-test-poster.jpg" data-src="assets/videos/wet-test.mp4" aria-label="Wet test in the pool"></video>
+            <button class="ds-video__play" type="button" aria-label="Play video" data-video="play"></button>
+            <div class="ds-video__bar">
+              <button class="ds-icon-btn" type="button" data-video="toggle" aria-label="Play video"></button>
+              <input class="ds-range" type="range" min="0" max="1000" value="0" aria-label="Seek" data-video="seek">
+              <span class="ds-video__time t-readout" data-video="time">0:00 / 0:00</span>
+              <button class="ds-icon-btn" type="button" data-video="mute" aria-label="Mute" aria-pressed="false"></button>
+              <button class="ds-icon-btn" type="button" data-video="fullscreen" aria-label="Full screen"></button>
+            </div>
+          </div>
+          <p>The file loads only on the first play. Space or K toggles playback when the player has focus.</p>
+        </div>
+        <div class="dsg-specimen">
+          <h3>Copy</h3>
+          <div class="ds-actions">
+            <a class="ds-btn ds-btn--primary" href="mailto:Jose.Martinez@usm.edu"><span data-icon="mail"></span>Open mail</a>
+            <button class="ds-btn ds-copy" type="button" data-ds="copy" data-copy="Jose.Martinez@usm.edu" data-copy-message="Email address copied">
+              <span data-copy-idle><span data-icon="copy"></span>Copy</span><span data-copied><span data-icon="check"></span>Copied</span>
+            </button>
+          </div>
+          <p>Copied shows for about two seconds and is announced to screen readers.</p>
+        </div>
+        <div class="dsg-specimen">
+          <h3>Logo plates</h3>
+          <div class="ds-actions">
+            <div class="ds-plate" style="width:10rem"><img src="assets/sponsors/integer-technologies.svg" alt="Integer Technologies"></div>
+            <div class="ds-plate ds-plate--dark" style="width:7rem"><img src="assets/sponsors/bw-fabrications.svg" alt="B&amp;W Fabrications"></div>
+          </div>
+          <p>Logos never sit on the navy directly. Dark logos take the dark plate.</p>
+        </div>
+        <div class="dsg-specimen">
+          <h3>Callout</h3>
+          <span class="ds-callout">Thrusters<small>Placement set in CAD, checked in the pool.</small></span>
+          <p>A label on a leader line. Pages set the line length with <code class="dsg-token">--lead</code>.</p>
+        </div>
+        <div class="dsg-specimen">
+          <h3>Spec list</h3>
+          <dl class="ds-spec">
+            <dt>Middleware</dt><dd>ROS 2</dd>
+            <dt>Perception</dt><dd>YOLO object detection</dd>
+            <dt>Flight control</dt><dd>ArduSub</dd>
+          </dl>
+        </div>
+        <div class="dsg-specimen dsg-specimen--wide">
+          <h3>Log</h3>
+          <ol class="ds-log">
+            <li class="ds-log__entry"><time class="t-readout" datetime="2026-12-03">Dec 3, 2026</time><h3>Underwater Intervention, New Orleans</h3><p>The team visited the exhibition to meet the subsea industry.</p></li>
+          </ol>
+        </div>
+        <div class="dsg-specimen">
+          <h3>Marquee</h3>
+          <div class="ds-marquee dsg-marquee-demo" data-marquee-group="demo">
+            <div class="ds-marquee__track">
+              <img src="assets/images/web/team/thumb/IMG_1883.jpg" alt="Cody Atkinson" loading="lazy">
+              <img src="assets/images/web/team/thumb/IMG_1886.jpg" alt="Mason Bryan" loading="lazy">
+              <img src="assets/images/web/team/thumb/IMG_1898.jpg" alt="Gabriel Law" loading="lazy">
+            </div>
+          </div>
+          <button class="ds-btn ds-btn--small" type="button" data-marquee-toggle="demo" aria-pressed="false"><span data-label>Pause motion</span></button>
+          <p>Moving content always has a pause button and stops for reduced motion.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dsg-block ds-container" id="motion" aria-labelledby="motion-h">
+      <h2 id="motion-h">Motion</h2>
+      <p class="t-body">One authored movement per page, everything else is state feedback. Ease out, never bounce. Content is visible before any animation runs. Pages fade into each other where the browser supports view transitions.</p>
+      <dl class="ds-spec">
+        <dt>--ease-out</dt><dd>cubic-bezier(0.22, 1, 0.36, 1): all state changes.</dd>
+        <dt>--dur-press</dt><dd>120ms: pressed controls.</dd>
+        <dt>--dur-hover</dt><dd>200ms: hover and focus feedback.</dd>
+        <dt>--dur-panel</dt><dd>420ms: panels, nav bars, header fill.</dd>
+        <dt>--dur-stage</dt><dd>700ms: photo crossfades on a stage.</dd>
+      </dl>
+    </section>
+
+    <section class="dsg-block ds-container" id="rules" aria-labelledby="rules-h">
+      <h2 id="rules-h">Rules</h2>
+      <div class="dsg-rules">
+        <div>
+          <h3>Do</h3>
+          <ul>
+            <li>Let real photos, renders and footage carry every claim.</li>
+            <li>Keep aqua for live state and the one primary action in view.</li>
+            <li>Put photos in measured frames and CAD on the drafting grid.</li>
+            <li>Give every moving thing a pause and a reduced-motion still.</li>
+            <li>Keep body text at 65 characters or fewer per line.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Don't</h3>
+          <ul>
+            <li>Don't add hues. The palette is fixed.</li>
+            <li>Don't use gold outside sponsors and lane ropes.</li>
+            <li>Don't put small uppercase labels above headings.</li>
+            <li>Don't glow for decoration; glow only marks a live signal.</li>
+            <li>Don't invent specs, results or dates.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="dsg-block ds-container" id="build" aria-labelledby="build-h">
+      <h2 id="build-h">Build a page</h2>
+      <p class="t-body">Every page loads the same three stylesheets and the shared script, then its own page files.</p>
+<pre class="dsg-code"><code>&lt;link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin&gt;
+&lt;link rel="stylesheet" href="CSS/tokens.css?v=ds-3"&gt;
+&lt;link rel="stylesheet" href="CSS/base.css?v=ds-3"&gt;
+&lt;link rel="stylesheet" href="CSS/components.css?v=ds-3"&gt;
+&lt;link rel="stylesheet" href="CSS/pages/PAGE.css?v=ds-3"&gt;
+&lt;script type="module" src="js/site.js?v=ds-3"&gt;&lt;/script&gt;
+&lt;script type="module" src="js/pages/PAGE.js?v=ds-3"&gt;&lt;/script&gt;</code></pre>
+    </section>
+  </main>
+
+  <footer class="ds-footer">
+    <div class="ds-container ds-footer__inner">
+      <div>
+        <p class="ds-footer__name">Southern Miss Robotics - AUV</p>
+        <address>Hattiesburg Campus<br>118 College Drive<br>Hattiesburg, MS 39406</address>
+      </div>
+      <nav aria-label="Footer">
+        <a href="team.html">Team</a>
+        <a href="robosub.html">RoboSub</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="contact.html">Contact</a>
+        <a href="design-system.html" aria-current="page">Design system</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

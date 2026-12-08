@@ -1,0 +1,338 @@
+/* Home: the build scrubber stage, then mission, latest, CAD and support. Tokens and components only. */
+
+/* ---------- Stage ---------- */
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: max(100svh, 560px);
+  overflow: hidden;
+  background: var(--surface-deep);
+}
+
+.stage__layers,
+.stage__scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.stage__layers {
+  z-index: -2;
+}
+
+.stage__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage__layer.is-on {
+  opacity: 1;
+}
+
+.stage__layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+/* The in-progress stop: CAD on the drafting grid, black render background drops out. */
+.stage__layer[data-layer="6"] img {
+  /* moves the robot to the right of the intro text on wide screens */
+  transform: scale(1.3);
+  transform-origin: 0% 50%;
+}
+
+.stage__layer--cad img {
+  object-fit: contain;
+  object-position: 70% 50%;
+  mix-blend-mode: lighten;
+}
+
+/* Legibility: a wash behind the text (top-left) and behind the scrubber (bottom). */
+.stage__scrim {
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(3, 16, 26, 0.66) 0%, rgba(3, 16, 26, 0) 34%),
+    linear-gradient(90deg, rgba(3, 16, 26, 0.74) 0%, rgba(3, 16, 26, 0.45) 42%, rgba(3, 16, 26, 0) 72%),
+    linear-gradient(0deg, rgba(3, 16, 26, 0.88) 0%, rgba(3, 16, 26, 0.5) 22%, rgba(3, 16, 26, 0) 46%);
+}
+
+.stage__scrim { transition: opacity var(--dur-hover) var(--ease-out); }
+
+/* On the CAD stop the render is the subject: ease the scrim so the drafting grid and model read. */
+.stage[data-stop="7"] .stage__scrim { opacity: 0.5; }
+
+.stage__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-top: calc(var(--header-height) + var(--space-6));
+  padding-bottom: var(--space-4);
+}
+
+.stage__intro {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 46rem;
+  justify-items: start;
+}
+
+/* Long h1 on a full-bleed stage uses the compact display step. */
+.stage__intro h1 {
+  /* Long stage title: compact display step keeps it to three lines on wide screens. */
+  font-size: var(--step-display-compact);
+}
+
+.stage__intro .t-lede {
+  max-width: 28rem;
+  color: var(--text);
+}
+
+/* Readout panel above the handle; JS sets --panel-x (px) so it never leaves the viewport edges. */
+.stage__bar {
+  position: relative;
+}
+
+.stage__readout {
+  --panel-x: 0px;
+  --stem-x: 50%;
+  position: relative;
+  padding-bottom: var(--space-3);
+}
+
+.stage__panel {
+  display: grid;
+  gap: var(--space-1);
+  width: min(26rem, 100%);
+  padding: var(--space-4);
+  border: var(--stroke) solid var(--hairline-strong);
+  border-radius: var(--radius-md);
+  background: rgba(4, 16, 27, 0.88);
+  transform: translateX(var(--panel-x));
+}
+
+.stage__panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.stage__cue {
+  position: absolute;
+  left: 0;
+  bottom: var(--space-3);
+  align-items: center;
+  min-height: 2.25rem;
+  color: var(--text-muted);
+}
+
+.stage__cue[hidden] { display: none; }
+
+.stage__cue svg { width: 1rem; height: 1rem; color: var(--signal); }
+
+.stage .stop__num { color: var(--text-muted); }
+
+.stage__panel > p:last-child {
+  color: var(--text-muted);
+  font-size: var(--step-small);
+  line-height: 1.5;
+}
+
+.stage__stem {
+  position: absolute;
+  bottom: 0;
+  left: var(--stem-x);
+  width: 1px;
+  height: var(--space-3);
+  background: var(--signal-line);
+}
+
+.stage .ds-scrubber {
+  padding-bottom: 3.5rem;
+}
+
+.stage .ds-scrubber__stops {
+  height: 3.5rem;
+}
+
+.stage .ds-scrubber__stop button {
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  line-height: 1.25;
+}
+
+.stage .ds-scrubber__stop:first-child button { justify-items: start; }
+.stage .ds-scrubber__stop:last-child button { justify-items: end; }
+
+.stage .stop__name {
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+}
+
+.stage .ds-scrubber__stop[aria-current="step"] .stop__name,
+.stage .ds-scrubber__stop button:hover .stop__name {
+  color: var(--signal);
+}
+
+@media (max-width: 1099px) {
+  .stage .stop__name { display: none; }
+  .stage .ds-scrubber { padding-bottom: 2.75rem; }
+  .stage .ds-scrubber__stops { height: 2.75rem; }
+}
+
+@media (max-width: 900px) {
+  .stage__content { padding-top: 7.25rem; }
+}
+
+@media (max-width: 640px) {
+  .stage__content {
+    gap: var(--space-4);
+    /* the shared header nav wraps to two rows on phones */
+    padding-top: 6.5rem;
+  }
+  .stage__intro {
+    gap: var(--space-3);
+    /* Full-bleed scrim: runs to the screen edges so no box edge shows behind the headline. */
+    padding: var(--space-4) var(--gutter);
+    margin-inline: calc(-1 * var(--gutter));
+    background: linear-gradient(180deg, rgba(4, 16, 27, 0.85) 0%, rgba(4, 16, 27, 0.7) 70%, rgba(4, 16, 27, 0) 100%);
+  }
+  /* robot sits lower so the thrusters and housing show between the actions and the readout; the shifted-in top is covered by the scrim */
+  .stage__layer[data-layer="6"] img { transform: translateY(12%) scale(1.02); transform-origin: 50% 100%; object-position: 60% 50%; }
+  .stage__intro h1 { font-size: var(--step-display); }
+  .stage__intro .t-lede { font-size: var(--step-body); }
+  .stage__panel { padding: var(--space-3); }
+  .stage__cue { position: static; min-height: 1.75rem; }
+  .stage .ds-scrubber__stop button { padding-inline: 0; min-width: 2rem; }
+}
+
+/* ---------- Sections ---------- */
+
+.home-mission,
+.home-latest,
+.home-support {
+  padding-block: var(--section-gap);
+}
+
+.home-mission {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-7) var(--space-8);
+  align-items: start;
+}
+
+.home-mission__copy {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.home-mission__copy h2 {
+  margin-bottom: var(--space-2);
+}
+
+.home-latest > h2 {
+  margin-bottom: var(--space-6);
+}
+
+.home-latest__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.home-latest__photos {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-5));
+  display: grid;
+  gap: var(--space-5);
+}
+
+.home-frame--4x3 { aspect-ratio: 4 / 3; }
+.home-frame--16x9 { aspect-ratio: 16 / 9; }
+
+.home-cad {
+  border-block: var(--stroke) solid var(--hairline);
+  background: var(--surface-raised);
+}
+
+.home-cad__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: var(--space-7) var(--space-8);
+  align-items: center;
+  padding-block: var(--section-gap);
+}
+
+.home-cad__copy {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.home-cad__copy .ds-actions { margin-left: calc(-1 * var(--space-2)); }
+
+.home-cad__panel {
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  border: var(--stroke) solid var(--hairline);
+  border-radius: var(--radius-lg);
+}
+
+.home-cad__panel img {
+  width: 100%;
+  height: auto;
+}
+
+.home-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: var(--space-7) var(--space-8);
+  align-items: start;
+  padding-block: var(--section-gap);
+}
+
+.home-next__copy {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.home-next__copy .ds-actions { margin-left: calc(-1 * var(--space-2)); }
+
+.home-support {
+  padding-top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-7) var(--space-8);
+  align-items: center;
+}
+
+.home-support__copy {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+@media (max-width: 900px) {
+  .home-mission,
+  .home-latest__grid,
+  .home-cad__inner,
+  .home-next,
+  .home-support {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-latest__photos { position: static; }
+  .home-cad__panel { padding: var(--space-4); }
+}

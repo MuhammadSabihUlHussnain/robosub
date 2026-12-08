@@ -4,75 +4,192 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sponsors | Southern Miss Robotics - AUV</title>
+  <meta name="description" content="Support the Southern Miss RoboSub project. See the organizations that back our student-built autonomous underwater vehicle, what support pays for, and how to email us about sponsorship.">
   <link rel="icon" type="image/png" href="assets/usm-robotics-favicon.png">
   <link rel="apple-touch-icon" href="assets/usm-robotics-favicon.png">
-  <link rel="stylesheet" href="CSS/style.css?v=site-modern-18">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="CSS/tokens.css?v=ds-3">
+  <link rel="stylesheet" href="CSS/base.css?v=ds-3">
+  <link rel="stylesheet" href="CSS/components.css?v=ds-3">
+  <link rel="stylesheet" href="CSS/pages/sponsors.css?v=ds-3">
+  <script type="module" src="js/site.js?v=ds-3"></script>
+  <script type="module" src="js/pages/sponsors.js?v=ds-3"></script>
 </head>
 <body>
-  <header class="site-header"><div class="brand-bar"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/usm-robotics-logo.png" alt="Southern Miss Robotics logo"></span><span><span class="brand-kicker">Southern Miss</span><span class="brand-name">Robotics - AUV</span></span></a><nav class="main-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="team.html?v=team-modern">Team Members</a><a href="robosub.html">RoboSub</a><a class="active" href="sponsors.html">Sponsors</a><a href="contact.html">Contact</a></nav></div></header>
+  <a class="ds-skip" href="#main">Skip to content</a>
+  <header class="ds-header">
+    <div class="ds-header__inner ds-container">
+      <a class="ds-brand" href="index.html" aria-label="Southern Miss Robotics - AUV, home">
+        <img class="ds-brand__mark" src="assets/usm-robotics-mark.png" alt="" width="48" height="48">
+        <span class="ds-brand__text"><span class="ds-brand__kicker">Southern Miss</span><span class="ds-brand__name">Robotics - AUV</span></span>
+      </a>
+      <nav class="ds-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="team.html">Team Members</a>
+        <a href="robosub.html">RoboSub</a>
+        <a href="sponsors.html" aria-current="page">Sponsors</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-  <main>
-    <section class="page-hero">
-      <div class="page-hero-copy"><p class="eyebrow">Partnership</p><h1>Support the RoboSub Project</h1><p>Your support helps us purchase materials, electronics, sensors, waterproofing supplies, fabrication resources, pool testing time, and competition travel.</p><div class="actions"><a class="button primary" href="contact.html">Contact Us</a><a class="button" href="robosub.html">Explore the Robot</a></div></div>
-      <figure class="page-hero-media"><img src="assets/images/robosub_website_sorted_assets/06_business_sponsors_contact/general_03_sponsor_ready_robot_pool_front.jpg" alt="RoboSub robot at the pool ready for sponsor presentation"><figcaption class="caption-chip">Sponsor support directly strengthens our hands-on student engineering work.</figcaption></figure>
+  <main id="main">
+    <section class="stage" aria-label="Support the RoboSub project">
+      <img class="stage__photo" src="assets/images/web/general_03_sponsor_ready_robot_pool_front.jpg" alt="The RoboSub robot at the pool, ready for sponsor presentation" width="1600" height="1200" fetchpriority="high">
+      <div class="stage__scrim" aria-hidden="true"></div>
+      <div class="stage__grid ds-container">
+        <p class="stage__thanks" aria-hidden="true">Thank you</p>
+
+        <div class="stage__panel ds-panel ds-panel--glass">
+          <h1 class="stage__title">Support the RoboSub Project</h1>
+          <p class="t-lede">Your support helps us purchase materials, electronics, sensors, waterproofing supplies, fabrication resources, pool testing time, and competition travel.</p>
+          <div class="stage__actions">
+            <a class="ds-btn ds-btn--sponsor" href="mailto:Jose.Martinez@usm.edu?subject=RoboSub%20sponsorship">Email us about sponsorship</a>
+            <a class="ds-btn" href="robosub.html">Explore the robot</a>
+          </div>
+        </div>
+
+        <div class="credits" data-credits>
+          <div class="credits__window" aria-hidden="true">
+            <div class="credits__track" data-credits-track>
+              <div class="credits__copy" data-credits-copy>
+                <p class="credits__intro">Southern Miss Robotics - AUV is supported by</p>
+                <ul class="credits__list">
+            <li class="credit credit--lead">
+              <div class="ds-plate"><img src="assets/sponsors/integer-technologies.svg" alt="Integer Technologies logo" width="354" height="139"></div>
+              <p class="credit__name credit__name--lead">Integer Technologies</p>
+              <p class="credit__focus">Defense technology and digital engineering</p>
+            </li>
+            <li class="credit">
+              <div class="ds-plate"><img src="assets/sponsors/mississippi-highway-patrol.png" alt="Mississippi Highway Patrol logo" width="200" height="200"></div>
+              <p class="credit__name">Mississippi Highway Patrol</p>
+              <p class="credit__focus">Public safety partner</p>
+            </li>
+            <li class="credit">
+              <div class="ds-plate"><img src="assets/sponsors/petal-fire-department.png" alt="Petal Fire Department logo" width="400" height="397"></div>
+              <p class="credit__name">Petal Fire Department</p>
+              <p class="credit__focus">Community partner</p>
+            </li>
+            <li class="credit">
+              <div class="ds-plate ds-plate--dark"><img src="assets/sponsors/bw-fabrications.svg" alt="B&amp;W Fabrications logo" width="420" height="420"></div>
+              <p class="credit__name">B&amp;W Fabrications</p>
+              <p class="credit__focus">Fabrication partner</p>
+            </li>
+                </ul>
+                <p class="credits__thanks">Thanks to KMS Oceanic Consultants for our student passes to Underwater Intervention 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="credits__controls" data-credits-controls hidden>
+            <button class="ds-btn ds-btn--small credits__toggle" type="button" aria-pressed="false" data-credits-toggle>Pause the rolling credits</button>
+            <span class="credits__state t-readout" data-credits-state>Credits · Rolling</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="section sponsor-list-section" aria-labelledby="current-sponsors-heading">
-      <div class="section-head"><p class="eyebrow">Current sponsors</p><h2 id="current-sponsors-heading">Organizations supporting RoboSub</h2><p>Our sponsors help make hands-on autonomous systems work possible for Southern Miss students.</p></div>
-      <div class="sponsor-grid">
-        <article class="sponsor-card sponsor-card-featured">
-          <div class="sponsor-logo-mark sponsor-logo-image"><img src="assets/sponsors/integer-technologies.svg" alt="Integer Technologies logo"></div>
-          <div>
-            <p class="eyebrow">Defense technology and digital engineering</p>
-            <h3>Integer Technologies</h3>
+    <section class="ds-section who ds-container" aria-labelledby="who-h">
+      <div class="ds-section-head">
+        <h2 id="who-h">Who supports the build</h2>
+        <p class="t-lede">Our sponsors help make hands-on autonomous systems work possible for Southern Miss students.</p>
+      </div>
+      <ul class="sponsors">
+        <li class="sponsor sponsor--lead">
+          <div class="sponsor__plate"><div class="ds-plate"><img src="assets/sponsors/integer-technologies.svg" alt="Integer Technologies logo" width="354" height="139"></div></div>
+          <div class="sponsor__text">
+            <h3 class="sponsor__name t-headline">Integer Technologies</h3>
+            <p class="sponsor__focus">Defense technology and digital engineering</p>
             <p>Integer Technologies transforms research into fieldable technology for national security and industry customers, with capabilities across unmanned systems, sensors and perception, power and energy systems, advanced manufacturing, and cyber-physical resilience.</p>
             <p>Their Gulf Coast work with Southern Miss at the Roger F. Wicker Center for Ocean Enterprise supports autonomous systems in complex undersea environments, making their sponsorship a strong match for RoboSub student engineering.</p>
-            <div class="actions"><a class="button primary" href="https://www.integer-tech.com/" target="_blank" rel="noopener">Visit Integer Technologies</a></div>
+            <p class="sponsor__link"><a class="ds-btn ds-btn--small" href="https://www.integer-tech.com/" target="_blank" rel="noopener">Visit Integer Technologies<span class="visually-hidden"> (opens in a new tab)</span></a></p>
           </div>
-        </article>
-        <article class="sponsor-card sponsor-card-compact">
-          <div class="sponsor-logo-mark sponsor-logo-image sponsor-logo-seal"><img src="assets/sponsors/mississippi-highway-patrol.png" alt="Mississippi Highway Patrol logo"></div>
-          <div>
-            <p class="eyebrow">Public safety partner</p>
-            <h3>Mississippi Highway Patrol</h3>
+        </li>
+        <li class="sponsor">
+          <div class="sponsor__plate"><div class="ds-plate"><img src="assets/sponsors/mississippi-highway-patrol.png" alt="Mississippi Highway Patrol logo" width="200" height="200"></div></div>
+          <div class="sponsor__text">
+            <h3 class="sponsor__name t-title">Mississippi Highway Patrol</h3>
+            <p class="sponsor__focus">Public safety partner</p>
             <p>Mississippi Highway Patrol is part of the Mississippi Department of Public Safety and provides statewide highway enforcement, district response, traffic-law enforcement, motorist assistance, and public-safety support for local agencies.</p>
             <p>Their support connects our engineering work with the discipline, reliability, and field readiness expected from public-safety operations across Mississippi.</p>
-            <div class="actions"><a class="button primary" href="https://www.dps.ms.gov/highway-patrol" target="_blank" rel="noopener">Visit Mississippi Highway Patrol</a></div>
+            <p class="sponsor__link"><a class="ds-btn ds-btn--small" href="https://www.dps.ms.gov/highway-patrol" target="_blank" rel="noopener">Visit Mississippi Highway Patrol<span class="visually-hidden"> (opens in a new tab)</span></a></p>
           </div>
-        </article>
-        <article class="sponsor-card sponsor-card-compact">
-          <div class="sponsor-logo-mark sponsor-logo-image sponsor-logo-seal"><img src="assets/sponsors/petal-fire-department.png" alt="Petal Fire Department logo"></div>
-          <div>
-            <p class="eyebrow">Community partner</p>
-            <h3>Petal Fire Department</h3>
+        </li>
+        <li class="sponsor">
+          <div class="sponsor__plate"><div class="ds-plate"><img src="assets/sponsors/petal-fire-department.png" alt="Petal Fire Department logo" width="400" height="397"></div></div>
+          <div class="sponsor__text">
+            <h3 class="sponsor__name t-title">Petal Fire Department</h3>
+            <p class="sponsor__focus">Community partner</p>
             <p>Petal Fire Department serves the City of Petal as an all-risk, all-hazards department focused on fire suppression, fire prevention, emergency rescue, and reducing loss of life and property for residents and visitors.</p>
             <p>The department's community-first mission mirrors the teamwork, safety mindset, and practical problem solving that guide our RoboSub build and testing process.</p>
-            <div class="actions"><a class="button primary" href="https://cityofpetal.com/fire" target="_blank" rel="noopener">Visit Petal Fire Department</a></div>
+            <p class="sponsor__link"><a class="ds-btn ds-btn--small" href="https://cityofpetal.com/fire" target="_blank" rel="noopener">Visit Petal Fire Department<span class="visually-hidden"> (opens in a new tab)</span></a></p>
           </div>
-        </article>
-        <article class="sponsor-card sponsor-card-compact">
-          <div class="sponsor-logo-mark sponsor-logo-image sponsor-logo-seal sponsor-logo-dark"><img src="assets/sponsors/bw-fabrications.svg" alt="B&amp;W Fabrications logo"></div>
-          <div>
-            <p class="eyebrow">Fabrication partner</p>
-            <h3>B&amp;W Fabrications</h3>
+        </li>
+        <li class="sponsor">
+          <div class="sponsor__plate"><div class="ds-plate ds-plate--dark"><img src="assets/sponsors/bw-fabrications.svg" alt="B&amp;W Fabrications logo" width="420" height="420"></div></div>
+          <div class="sponsor__text">
+            <h3 class="sponsor__name t-title">B&amp;W Fabrications</h3>
+            <p class="sponsor__focus">Fabrication partner</p>
             <p>B&amp;W Fabrications is a Wesson, Mississippi metal fabrication company built around practical problem solving, dependable shop work, and custom fabricated parts for industrial customers.</p>
             <p>Their support strengthens the hands-on manufacturing side of RoboSub, from frame hardware and brackets to the real build skills needed to turn a design into a pool-tested vehicle.</p>
+            
           </div>
-        </article>
+        </li>
+      </ul>
+      <p class="who__thanks">Thanks to KMS Oceanic Consultants for our student passes to Underwater Intervention 2026.</p>
+    </section>
+
+    <section class="ds-section pays ds-container" aria-labelledby="pays-h">
+      <div class="pays__grid">
+        <div>
+          <h2 id="pays-h">What your support pays for</h2>
+          <dl class="ds-spec pays__spec">
+            <dt>Vehicle hardware</dt>
+            <dd>Frame material, mounts, hull components, waterproofing supplies, fasteners, and replacement parts.</dd>
+            <dt>Electronics and sensors</dt>
+            <dd>Compute hardware, wiring, ESCs, cameras, sensors, batteries, and power distribution components.</dd>
+            <dt>Testing and competition</dt>
+            <dd>Pool access, tools, travel costs, documentation, and preparation for competition-style challenges.</dd>
+          </dl>
+        </div>
+        <figure class="pays__figure">
+          <div class="ds-frame"><img src="assets/images/web/roadmap_08_current_parts_lab_assembly.jpg" alt="Current robot parts laid out for assembly in the lab" width="1600" height="1200" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption t-small">Current parts in lab assembly</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-head"><p class="eyebrow">Partnership impact</p><h2>Materials, electronics, fabrication, and testing</h2></div>
-      <div class="card-grid">
-        <article class="feature-card"><strong>Vehicle hardware</strong><p>Frame material, mounts, hull components, waterproofing supplies, fasteners, and replacement parts.</p></article>
-        <article class="feature-card"><strong>Electronics and sensors</strong><p>Compute hardware, wiring, ESCs, cameras, sensors, batteries, and power distribution components.</p></article>
-        <article class="feature-card"><strong>Testing and competition</strong><p>Pool access, tools, travel costs, documentation, and preparation for competition-style challenges.</p></article>
+    <section class="ds-section closing ds-container" aria-labelledby="closing-h">
+      <div class="closing__grid">
+        <div class="closing__box">
+          <h2 id="closing-h">Talk to us about sponsorship</h2>
+          <p class="t-lede">Sponsor support directly strengthens our hands-on student engineering work.</p>
+          <div class="stage__actions">
+            <a class="ds-btn ds-btn--sponsor" href="mailto:Jose.Martinez@usm.edu?subject=RoboSub%20sponsorship">Email us about sponsorship</a>
+            <a class="ds-btn" href="contact.html">Contact us</a>
+          </div>
+        </div>
+        <figure class="closing__figure">
+          <div class="ds-frame"><img src="assets/images/web/general_01_lab_team_working_machining.jpg" alt="A team member runs the lab's CNC mill while a mentor watches" width="1600" height="2134" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption t-small">Our team at work in the lab</figcaption>
+        </figure>
       </div>
     </section>
-
   </main>
 
-  <footer class="site-footer"><div class="footer-card"><div><h2>Southern Miss Robotics - AUV</h2><address>Hattiesburg Campus<br>118 College Drive<br>Hattiesburg, MS 39406</address></div><nav class="footer-links" aria-label="Footer navigation"><a href="team.html?v=team-modern">Team</a><a href="robosub.html">RoboSub</a><a href="sponsors.html">Sponsors</a><a href="contact.html">Contact</a></nav></div></footer>
+  <footer class="ds-footer">
+    <div class="ds-container ds-footer__inner">
+      <div>
+        <p class="ds-footer__name">Southern Miss Robotics - AUV</p>
+        <address>Hattiesburg Campus<br>118 College Drive<br>Hattiesburg, MS 39406</address>
+      </div>
+      <nav aria-label="Footer">
+        <a href="team.html">Team</a>
+        <a href="robosub.html">RoboSub</a>
+        <a href="sponsors.html" aria-current="page">Sponsors</a>
+        <a href="contact.html">Contact</a>
+        <a href="design-system.html">Design system</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

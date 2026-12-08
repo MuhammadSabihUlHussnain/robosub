@@ -1,0 +1,393 @@
+/* Sponsors: credits roll over the pool photo; the sponsor action stays pinned beside it.
+   Gold (--sponsor) is this page's accent. Layout and the signature roll only; components come from components.css. */
+
+/* ---- Stage (first viewport) ---- */
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: max(40rem, calc(100svh - var(--header-height)));
+  overflow: clip;
+  background: var(--surface-deep);
+}
+
+.stage__photo,
+.stage__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.stage__photo {
+  object-fit: cover;
+}
+
+.stage__scrim {
+  background: rgba(4, 16, 27, 0.8);
+}
+
+.stage__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem) minmax(20rem, 24rem);
+  grid-template-areas: "thanks credits panel";
+  gap: var(--space-6);
+  align-items: center;
+  padding-block: var(--space-7);
+}
+
+.stage__thanks {
+  grid-area: thanks;
+  margin: 0;
+  color: var(--text);
+  font-size: var(--step-display);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.stage__panel {
+  grid-area: panel;
+  display: grid;
+  gap: var(--space-4);
+  align-self: center;
+}
+
+.stage__title {
+  font-size: var(--step-panel-title);
+}
+
+.stage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* ---- Credits ---- */
+
+.credits {
+  grid-area: credits;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+
+.credits__window {
+  --window-h: min(34rem, calc(100svh - var(--header-height) - 9rem));
+  width: 100%;
+  text-align: center;
+}
+
+.credits__copy {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: center;
+  padding-bottom: var(--space-7);
+}
+
+.credits__intro {
+  max-width: 18rem;
+  color: var(--text-muted);
+  font-size: var(--step-lede);
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+}
+
+.credits__list {
+  display: grid;
+  gap: var(--space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  justify-items: center;
+}
+
+.credit {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.credit .ds-plate {
+  width: 10rem;
+}
+
+.credit--lead .ds-plate {
+  width: 14rem;
+}
+
+.credit .ds-plate img {
+  max-height: 5.5rem;
+}
+
+.credit__name {
+  margin-top: var(--space-2);
+  font-size: var(--step-title);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-snug);
+  letter-spacing: -0.01em;
+}
+
+.credit__name--lead {
+  font-size: var(--step-headline);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-headline);
+}
+
+.credit__focus {
+  color: var(--sponsor);
+  font-size: var(--step-small);
+  font-weight: var(--weight-medium);
+}
+
+.credits__thanks {
+  max-width: 20rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.credits__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.credits__state {
+  color: var(--signal);
+}
+
+.credits__controls[hidden] {
+  display: none;
+}
+
+.credits__toggle[aria-pressed="true"] {
+  border-color: var(--sponsor);
+  background: var(--sponsor-wash);
+}
+
+/* Rolling is only switched on by JS (.is-rolling), so the list is always readable without it. */
+.credits.is-rolling .credits__window {
+  height: var(--window-h);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--plate) 14%, var(--plate) 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, var(--plate) 14%, var(--plate) 86%, transparent);
+}
+
+.credits.is-rolling .credits__track {
+  padding-top: calc(var(--window-h) * 0.4);
+  animation: credits-roll var(--roll-duration, 60s) linear infinite;
+  will-change: transform;
+}
+
+.credits.is-rolling.is-paused .credits__track,
+.credits.is-rolling:hover .credits__track {
+  animation-play-state: paused;
+}
+
+@keyframes credits-roll {
+  to {
+    transform: translateY(calc(-1 * var(--roll-distance, 50%)));
+  }
+}
+
+/* ---- Who supports the build ---- */
+
+.sponsors {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--stroke) solid var(--hairline);
+}
+
+.sponsor {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+  gap: var(--space-5) var(--space-7);
+  align-items: start;
+  padding-block: var(--space-6);
+  border-bottom: var(--stroke) solid var(--hairline);
+}
+
+.sponsor--lead {
+  grid-template-columns: minmax(12rem, 24rem) minmax(0, 1fr);
+  padding-block: var(--space-8);
+}
+
+.sponsor__text {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+  color: var(--text-muted);
+}
+
+.sponsor__name {
+  color: var(--text);
+}
+
+.sponsor__focus {
+  color: var(--sponsor);
+  font-weight: var(--weight-medium);
+}
+
+.sponsor__link {
+  margin-top: var(--space-2);
+}
+
+.sponsor .ds-plate img {
+  max-height: 7rem;
+}
+
+.sponsor--lead .ds-plate {
+  padding: var(--space-6);
+}
+
+.sponsor--lead .ds-plate img {
+  max-height: 9rem;
+}
+
+/* ---- What support pays for ---- */
+
+.pays__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.who__thanks {
+  margin-top: var(--space-6);
+  color: var(--text-muted);
+  font-size: var(--step-lede);
+}
+
+.pays__spec {
+  margin-top: var(--space-6);
+}
+
+.pays__spec > dt {
+  color: var(--sponsor);
+}
+
+.pays__figure {
+  margin: 0;
+}
+
+.pays__figure .ds-frame {
+  aspect-ratio: 4 / 3;
+}
+
+/* ---- Closing ---- */
+
+.closing__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+  padding-block: var(--space-7);
+  border-block: var(--stroke) solid var(--hairline);
+}
+
+.closing__box {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.closing__figure {
+  margin: 0;
+}
+
+.closing__figure .ds-frame {
+  aspect-ratio: 4 / 3;
+}
+
+.pays {
+  padding-bottom: 0;
+}
+
+.closing {
+  padding-bottom: 0;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1100px) {
+  .stage__grid {
+    grid-template-columns: minmax(18rem, 1fr) minmax(18rem, 22rem);
+    grid-template-areas: "credits panel";
+  }
+
+  .stage__thanks {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Tablet and phones: compact panel, a short "Thank you", then a bounded rolling window. */
+  .stage {
+    min-height: 0;
+  }
+
+  .stage__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "panel"
+      "thanks"
+      "credits";
+    gap: var(--space-4);
+    padding-block: var(--space-4) var(--space-5);
+  }
+
+  .stage__thanks {
+    display: block;
+    font-size: var(--step-headline);
+    text-align: center;
+  }
+
+  .stage__panel {
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .stage__title {
+    font-size: var(--step-panel-title);
+  }
+
+  .stage__panel .t-lede {
+    font-size: var(--step-body);
+    line-height: 1.45;
+  }
+
+  .stage__actions {
+    margin-top: 0;
+  }
+
+  .credits__window {
+    --window-h: 17rem;
+  }
+
+  .sponsor,
+  .sponsor--lead {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--space-6);
+  }
+
+  .sponsor__plate {
+    max-width: 16rem;
+  }
+
+  .pays__grid,
+  .closing__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+}

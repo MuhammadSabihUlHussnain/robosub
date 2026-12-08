@@ -1,0 +1,338 @@
+/* Team Members: layout and the signature (team film between two drifting columns of faces). */
+
+.film {
+  --film-h: min(62svh, 44rem);
+  padding-block: var(--space-5) 0;
+}
+
+.film__intro {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  text-align: center;
+}
+
+.film__intro h1 {
+  font-size: var(--step-headline);
+}
+
+.film__intro .t-lede {
+  max-width: 64rem;
+}
+
+.film__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.film__center {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+
+.film__figure {
+  width: min(100vw - 2 * var(--gutter), calc(var(--film-h) * 9 / 16));
+}
+
+.film__video {
+  aspect-ratio: 9 / 16;
+}
+
+.film__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.film__meta .ds-caption {
+  margin-top: 0;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Horizontal face strips: the signature on tablets and phones. */
+.film__strips {
+  display: none;
+}
+
+.film__strip {
+  --strip-gap: var(--space-3);
+  mask-image: linear-gradient(90deg, transparent, var(--plate) 10%, var(--plate) 90%, transparent);
+}
+
+.film__strip .ds-marquee__track {
+  display: flex;
+  gap: var(--strip-gap);
+  width: max-content;
+  animation-name: team-marquee-x;
+}
+
+.film__strip .face {
+  flex: none;
+  width: 6.5rem;
+}
+
+@keyframes team-marquee-x {
+  to {
+    transform: translateX(calc(-50% - var(--strip-gap) / 2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film__strip .ds-marquee__track {
+    animation: none;
+  }
+}
+
+/* Faces: two columns per side, neighbours drift in opposite directions. */
+.faces {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  max-width: 24rem;
+}
+
+.faces--left {
+  justify-self: end;
+  width: 100%;
+}
+
+.faces--right {
+  justify-self: start;
+  width: 100%;
+}
+
+.faces__col {
+  height: var(--film-h);
+}
+
+.face {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.face img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 28%;
+  border: var(--stroke) solid var(--hairline);
+  border-radius: var(--radius-md);
+}
+
+.face figcaption {
+  color: var(--text-muted);
+  font-size: var(--step-small);
+  line-height: 1.25;
+}
+
+@media (max-width: 860px) {
+  .faces {
+    display: none;
+  }
+
+  .film__strips {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .film__stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* One team, two campuses */
+.campuses {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+  padding-top: var(--section-gap);
+}
+
+.campuses__copy {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.campuses__sub {
+  margin-top: var(--space-4);
+  font-size: var(--step-title);
+}
+
+.campuses__photo {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-5));
+}
+
+.campuses__photo .ds-frame,
+.out__photo .ds-frame,
+.roster__banner .ds-frame {
+  background: var(--surface-raised);
+}
+
+.campuses__photo img {
+  aspect-ratio: 16 / 9;
+}
+
+/* The two "How we work" and campus lists keep sentence case readable in their terms */
+.campuses .ds-spec > dd {
+  max-width: var(--measure);
+}
+
+@media (max-width: 860px) {
+  .campuses {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .campuses__photo {
+    position: static;
+  }
+}
+
+/* Roster */
+.roster {
+  padding-top: var(--section-gap);
+}
+
+.roster > h2 {
+  margin-bottom: var(--space-6);
+}
+
+.roster__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: var(--stroke) solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.member img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  transition: transform var(--dur-panel) var(--ease-out);
+}
+
+.member:hover img {
+  transform: scale(1.05);
+}
+
+.member figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-7) var(--space-3) var(--space-3);
+  background: linear-gradient(180deg, transparent, var(--scrim) 40%);
+}
+
+.member__name {
+  font-weight: var(--weight-strong);
+  line-height: 1.2;
+}
+
+.member__name {
+  text-wrap: balance;
+}
+
+.member__role {
+  color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .roster__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 519px) {
+  .member figcaption {
+    padding: var(--space-6) var(--space-2) var(--space-2);
+    font-size: var(--step-small);
+  }
+
+  .member__name {
+    line-height: 1.15;
+  }
+}
+
+.roster__banner {
+  margin-top: var(--space-7);
+}
+
+.roster__banner img {
+  aspect-ratio: 1284 / 846;
+}
+
+/* Out with the team */
+.out {
+  padding-top: var(--section-gap);
+}
+
+.out > h2 {
+  margin-bottom: var(--space-6);
+}
+
+.out__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+/* SHARED-CANDIDATE: .ds-log date should be muted, and sit after the heading on phones (not above it as a label). */
+.out .ds-log__entry time {
+  color: var(--text-dim);
+}
+
+@media (max-width: 640px) {
+  .out .ds-log__entry h3 {
+    order: 1;
+  }
+
+  .out .ds-log__entry time {
+    order: 2;
+  }
+
+  .out .ds-log__entry p {
+    order: 3;
+  }
+}
+
+@media (max-width: 860px) {
+  .out__body {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member img {
+    transition: none;
+  }
+
+  .member:hover img {
+    transform: none;
+  }
+}

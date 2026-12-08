@@ -1,0 +1,327 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-07T18:18:56+00:00",
+ "title": "Design System: Southern Miss Robotics - AUV",
+ "extensions": {
+  "colorMeta": {
+   "signal-aqua": {
+    "role": "primary",
+    "displayName": "Signal Aqua",
+    "canonical": "#00d4ff",
+    "tonalRamp": [
+     "#003a47",
+     "#005a6e",
+     "#007f9b",
+     "#00a6c9",
+     "#00d4ff",
+     "#4de1ff",
+     "#8df0ff",
+     "#d4f9ff"
+    ]
+   },
+   "deep-lamp-blue": {
+    "role": "secondary",
+    "displayName": "Deep Lamp Blue",
+    "canonical": "#367cff",
+    "tonalRamp": [
+     "#0b1f45",
+     "#12306b",
+     "#1b4594",
+     "#255dc2",
+     "#367cff",
+     "#6b9dff",
+     "#a3c2ff",
+     "#dbe7ff"
+    ]
+   },
+   "lane-rope-gold": {
+    "role": "tertiary",
+    "displayName": "Lane Rope Gold",
+    "canonical": "#ffc72c",
+    "tonalRamp": [
+     "#4a3500",
+     "#6e5000",
+     "#967000",
+     "#c79a00",
+     "#ffc72c",
+     "#ffd65e",
+     "#ffe596",
+     "#fff4d1"
+    ]
+   },
+   "night-pool-navy": {
+    "role": "neutral",
+    "displayName": "Night Pool Navy",
+    "canonical": "#061827",
+    "tonalRamp": [
+     "#04101b",
+     "#061827",
+     "#0b2239",
+     "#0d2b45",
+     "#2b3f54",
+     "#7f97ab",
+     "#b8c9d7",
+     "#f5fbff"
+    ]
+   },
+   "abyss-navy": {
+    "role": "neutral",
+    "displayName": "Abyss Navy",
+    "canonical": "#04101b"
+   },
+   "panel-navy": {
+    "role": "neutral",
+    "displayName": "Panel Navy",
+    "canonical": "#0b2239"
+   },
+   "drafting-slate": {
+    "role": "neutral",
+    "displayName": "Drafting Slate",
+    "canonical": "#2b3f54"
+   },
+   "ice-white": {
+    "role": "neutral",
+    "displayName": "Ice White",
+    "canonical": "#f5fbff"
+   },
+   "mist": {
+    "role": "neutral",
+    "displayName": "Mist",
+    "canonical": "#b8c9d7"
+   },
+   "depth-grey": {
+    "role": "neutral",
+    "displayName": "Depth Grey",
+    "canonical": "#7f97ab"
+   },
+   "lane-rope-gold-bright": {
+    "role": "tertiary",
+    "displayName": "Lane Rope Gold Bright",
+    "canonical": "#ffd456"
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "One h1 per page."
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "Section headings."
+   },
+   "title": {
+    "displayName": "Title",
+    "purpose": "Sub-sections, stop titles, sponsor names."
+   },
+   "lede": {
+    "displayName": "Lede",
+    "purpose": "The paragraph under a heading, 65ch max."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Running text, 65ch max."
+   },
+   "label": {
+    "displayName": "Readout",
+    "purpose": "Measurements only: phase indexes, time codes, dates, counts, nav labels."
+   },
+   "display-compact": {
+    "displayName": "Display compact",
+    "purpose": "A long h1 beside or over a stage (Home, RoboSub)."
+   },
+   "panel-title": {
+    "displayName": "Panel title",
+    "purpose": "A heading inside a pinned action panel over a photo."
+   },
+   "code": {
+    "displayName": "Code",
+    "purpose": "Token names and code samples on the style guide only."
+   },
+   "button": {
+    "displayName": "Button",
+    "purpose": "Button labels."
+   },
+   "nav-compact": {
+    "displayName": "Nav compact",
+    "purpose": "The primary nav on phones, one row from 375px."
+   }
+  },
+  "shadows": [
+   {
+    "name": "float",
+    "value": "0 18px 48px rgba(0, 0, 0, 0.4)",
+    "purpose": "The big video play button and floating panels over photos."
+   },
+   {
+    "name": "lift",
+    "value": "0 10px 28px rgba(0, 0, 0, 0.32)",
+    "purpose": "Buttons on hover."
+   }
+  ],
+  "motion": [
+   {
+    "name": "ease-out",
+    "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "purpose": "All state changes."
+   },
+   {
+    "name": "ease-in-out",
+    "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "purpose": "Snapping a scrubber or turntable to a stop."
+   },
+   {
+    "name": "dur-press",
+    "value": "120ms",
+    "purpose": "Pressed controls."
+   },
+   {
+    "name": "dur-hover",
+    "value": "200ms",
+    "purpose": "Hover and focus feedback."
+   },
+   {
+    "name": "dur-panel",
+    "value": "420ms",
+    "purpose": "Panels, nav bars, header fill."
+   },
+   {
+    "name": "dur-stage",
+    "value": "700ms",
+    "purpose": "Photo crossfades on a stage."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "phone-narrow",
+    "value": "380px"
+   },
+   {
+    "name": "phone",
+    "value": "640px"
+   },
+   {
+    "name": "tablet",
+    "value": "860px"
+   },
+   {
+    "name": "container",
+    "value": "1240px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Primary Button",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "The one main action in view.",
+   "html": "<a class=\"ds-btn-primary\" href=\"#\">Explore the robot</a>",
+   "css": ".ds-btn-primary{display:inline-flex;align-items:center;min-height:2.875rem;padding:0 1.25rem;border-radius:999px;color:#00131f;font:700 0.95rem/1 Inter,system-ui,sans-serif;text-decoration:none;background:linear-gradient(135deg,#00d4ff,#8df0ff);transition:transform 200ms cubic-bezier(0.22,1,0.36,1),box-shadow 200ms}.ds-btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(0,0,0,0.32)}.ds-btn-primary:focus-visible{outline:2px solid #00d4ff;outline-offset:3px}"
+  },
+  {
+   "name": "Secondary Button",
+   "kind": "button",
+   "refersTo": "button-secondary",
+   "description": "Second action beside a primary.",
+   "html": "<a class=\"ds-btn-secondary\" href=\"#\">Support the team</a>",
+   "css": ".ds-btn-secondary{display:inline-flex;align-items:center;min-height:2.875rem;padding:0 1.25rem;border:1px solid rgba(0,212,255,0.55);border-radius:999px;color:#f5fbff;font:700 0.95rem/1 Inter,system-ui,sans-serif;text-decoration:none;background:transparent;transition:background-color 200ms,border-color 200ms,transform 200ms}.ds-btn-secondary:hover{transform:translateY(-1px);border-color:#00d4ff;background:rgba(0,212,255,0.1)}.ds-btn-secondary:focus-visible{outline:2px solid #00d4ff;outline-offset:3px}"
+  },
+  {
+   "name": "Sponsor Button",
+   "kind": "button",
+   "refersTo": "button-sponsor",
+   "description": "Primary action on the Sponsors page only.",
+   "html": "<a class=\"ds-btn-sponsor\" href=\"#\">Email us about sponsorship</a>",
+   "css": ".ds-btn-sponsor{display:inline-flex;align-items:center;min-height:2.875rem;padding:0 1.25rem;border-radius:999px;color:#00131f;font:700 0.95rem/1 Inter,system-ui,sans-serif;text-decoration:none;background:#ffc72c;transition:transform 200ms,box-shadow 200ms}.ds-btn-sponsor:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(0,0,0,0.32)}.ds-btn-sponsor:focus-visible{outline:2px solid #00d4ff;outline-offset:3px}"
+  },
+  {
+   "name": "Segmented View Dial",
+   "kind": "chip",
+   "refersTo": "chip-active",
+   "description": "Switch one view at a time, e.g. the CAD turntable.",
+   "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"View\"><button aria-pressed=\"true\">Iso</button><button aria-pressed=\"false\">Angle</button><button aria-pressed=\"false\">Front</button></div>",
+   "css": ".ds-seg{display:inline-flex;gap:4px;padding:4px;border:1px solid rgba(137,225,255,0.2);border-radius:999px;background:#04101b}.ds-seg button{min-height:2.25rem;padding:0 1rem;border:0;border-radius:999px;color:#b8c9d7;font:600 0.75rem/1 Inter,system-ui,sans-serif;letter-spacing:0.08em;text-transform:uppercase;background:transparent;cursor:pointer}.ds-seg button:hover{color:#f5fbff}.ds-seg button[aria-pressed=true]{color:#00131f;background:#00d4ff}.ds-seg button:focus-visible{outline:2px solid #00d4ff;outline-offset:2px}"
+  },
+  {
+   "name": "Navigation",
+   "kind": "nav",
+   "refersTo": "nav-link",
+   "description": "Primary nav with a measured active bar.",
+   "html": "<nav class=\"ds-navx\"><a href=\"#\" aria-current=\"page\">Home</a><a href=\"#\">Team Members</a><a href=\"#\">RoboSub</a></nav>",
+   "css": ".ds-navx{display:flex;gap:8px;font:700 0.8125rem/1 Inter,system-ui,sans-serif;letter-spacing:0.04em;text-transform:uppercase}.ds-navx a{position:relative;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 0.75rem;color:#b8c9d7;text-decoration:none}.ds-navx a:hover{color:#f5fbff}.ds-navx a[aria-current=page]{color:#00d4ff}.ds-navx a[aria-current=page]::after{content:'';position:absolute;left:0.75rem;right:0.75rem;bottom:0.55rem;height:2px;border-radius:2px;background:#00d4ff}.ds-navx a:focus-visible{outline:2px solid #00d4ff;outline-offset:3px}"
+  },
+  {
+   "name": "Readout",
+   "kind": "custom",
+   "description": "A measurement: label and value in tabular figures.",
+   "html": "<span class=\"ds-ro\"><span>Phase</span><b>07 / 08</b></span>",
+   "css": ".ds-ro{display:inline-flex;gap:0.5rem;font:600 0.75rem/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0.08em;text-transform:uppercase}.ds-ro span{color:#7f97ab}.ds-ro b{color:#00d4ff;font-weight:600}"
+  },
+  {
+   "name": "Measured Frame",
+   "kind": "card",
+   "description": "Photo frame with four aqua crop marks.",
+   "html": "<div class=\"ds-mframe\"><div class=\"ds-mframe__img\"></div></div>",
+   "css": ".ds-mframe{position:relative;width:16rem;aspect-ratio:4/3;overflow:hidden;border:1px solid rgba(137,225,255,0.2);border-radius:12px;background:#0b2239}.ds-mframe__img{position:absolute;inset:0;background:linear-gradient(160deg,#2b3f54,#061827)}.ds-mframe::after{content:'';position:absolute;inset:12px;background:linear-gradient(rgba(0,212,255,.55),rgba(0,212,255,.55)) top left/14px 1px no-repeat,linear-gradient(rgba(0,212,255,.55),rgba(0,212,255,.55)) top left/1px 14px no-repeat,linear-gradient(rgba(0,212,255,.55),rgba(0,212,255,.55)) top right/14px 1px no-repeat,linear-gradient(rgba(0,212,255,.55),rgba(0,212,255,.55)) top right/1px 14px no-repeat,linear-gradient(rgba(0,212,255,.55),rgba(0,212,255,.55)) bottom left/14px 1px no-repeat,linear-gradient(rgba(0,212,255,.55),rgba(0,212,255,.55)) bottom left/1px 14px no-repeat,linear-gradient(rgba(0,212,255,.55),rgba(0,212,255,.55)) bottom right/14px 1px no-repeat,linear-gradient(rgba(0,212,255,.55),rgba(0,212,255,.55)) bottom right/1px 14px no-repeat}"
+  },
+  {
+   "name": "CAD Stage",
+   "kind": "custom",
+   "refersTo": "cad-stage",
+   "description": "Drafting grid behind CAD renders.",
+   "html": "<div class=\"ds-cadstage\"></div>",
+   "css": ".ds-cadstage{width:16rem;aspect-ratio:16/9;border-radius:12px;background-color:#2b3f54;background-image:linear-gradient(rgba(137,225,255,0.075) 1px,transparent 1px),linear-gradient(90deg,rgba(137,225,255,0.075) 1px,transparent 1px);background-size:28px 28px}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Test Tank",
+  "overview": "The site reads like the instruments around a test tank at night: navy water, one aqua signal, thin hairlines, tick-ruled tracks and small tabular readouts that measure something real. The team's own photos, CAD renders and pool footage are the content; the interface frames them the way a lab frames an experiment, precisely and without decoration. Controls feel like engineering gear: thin strokes, exact alignment, a clear pressed state and nothing that glows unless it is live. Each page owns one authored interaction and everything else stays still and readable. The palette is fixed by the team and never grows.",
+  "keyCharacteristics": [
+   "One aqua signal on navy water; gold only for sponsors and lane ropes.",
+   "Hairlines, ticks, crop marks and readouts instead of shadows and badges.",
+   "Real photos in measured frames; CAD on a drafting grid.",
+   "One signature interaction per page; reduced motion always gets a still."
+  ],
+  "rules": [
+   {
+    "name": "The One Signal Rule",
+    "body": "Aqua marks what is live or what to press. If two aqua things compete in one view, one of them is wrong.",
+    "section": "colors"
+   },
+   {
+    "name": "The Gold Belongs to Sponsors Rule",
+    "body": "Gold appears on the Sponsors page and on lane ropes, nowhere else.",
+    "section": "colors"
+   },
+   {
+    "name": "The Fixed Palette Rule",
+    "body": "The team chose these colours. Washes and scrims are rgba versions of existing tokens; no new hues.",
+    "section": "colors"
+   },
+   {
+    "name": "The Readout Is a Measurement Rule",
+    "body": "Small uppercase type carries a number or a state. It never sits above a heading as a label.",
+    "section": "typography"
+   },
+   {
+    "name": "The No Decorative Glow Rule",
+    "body": "Coloured light is reserved for live signal: a focus ring, an active track. A glow that marks nothing is removed.",
+    "section": "elevation"
+   }
+  ],
+  "dos": [
+   "Do let real photos, renders and footage carry every claim; never invent specs, results or dates.",
+   "Do keep Signal Aqua (#00d4ff) for live state and the one primary action in view.",
+   "Do put photos in measured frames (12px, crop marks) and CAD on the drafting grid.",
+   "Do give every moving element a pause control and a still for reduced motion.",
+   "Do keep body text at 65 characters or fewer per line."
+  ],
+  "donts": [
+   "Don't add hues; washes are rgba versions of existing tokens.",
+   "Don't use Lane Rope Gold (#ffc72c) outside sponsors and lane ropes.",
+   "Don't put small uppercase labels above headings.",
+   "Don't use coloured or decorative glows and shadows.",
+   "Don't load multi-megabyte originals on a page; use the copies in assets/images/web/."
+  ]
+ }
+}

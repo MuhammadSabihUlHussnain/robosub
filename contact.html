@@ -4,40 +4,127 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact | Southern Miss Robotics - AUV</title>
+  <meta name="description" content="Contact the Southern Miss Robotics - AUV team about sponsorship, collaboration, student involvement, demonstrations or our RoboSub project. Email, student organization and Instagram, plus where we meet.">
   <link rel="icon" type="image/png" href="assets/usm-robotics-favicon.png">
-  <link rel="apple-touch-icon" href="assets/usm-robotics-favicon.png">
-  <link rel="stylesheet" href="CSS/style.css?v=site-modern-14">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="CSS/tokens.css?v=ds-3">
+  <link rel="stylesheet" href="CSS/base.css?v=ds-3">
+  <link rel="stylesheet" href="CSS/components.css?v=ds-3">
+  <link rel="stylesheet" href="CSS/pages/contact.css?v=ds-3">
+  <script type="module" src="js/site.js?v=ds-3"></script>
+  <script type="module" src="js/pages/contact.js?v=ds-3"></script>
 </head>
 <body>
-  <header class="site-header"><div class="brand-bar"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/usm-robotics-logo.png" alt="Southern Miss Robotics logo"></span><span><span class="brand-kicker">Southern Miss</span><span class="brand-name">Robotics - AUV</span></span></a><nav class="main-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="team.html?v=team-modern">Team Members</a><a href="robosub.html">RoboSub</a><a href="sponsors.html">Sponsors</a><a class="active" href="contact.html">Contact</a></nav></div></header>
+  <a class="ds-skip" href="#main">Skip to content</a>
+  <header class="ds-header">
+    <div class="ds-header__inner ds-container">
+      <a class="ds-brand" href="index.html" aria-label="Southern Miss Robotics - AUV, home">
+        <img class="ds-brand__mark" src="assets/usm-robotics-mark.png" alt="" width="48" height="48">
+        <span class="ds-brand__text"><span class="ds-brand__kicker">Southern Miss</span><span class="ds-brand__name">Robotics - AUV</span></span>
+      </a>
+      <nav class="ds-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="team.html">Team Members</a>
+        <a href="robosub.html">RoboSub</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-  <main>
-    <section class="page-hero">
-      <div class="page-hero-copy"><p class="eyebrow">Get in touch</p><h1>Contact Us</h1><p>Reach out to us about sponsorship, collaboration, student involvement, demonstrations, or questions about our RoboSub project.</p></div>
-      <figure class="page-hero-media"><img src="assets/images/robosub_website_sorted_assets/06_business_sponsors_contact/general_03_sponsor_ready_robot_pool_front.jpg" alt="RoboSub robot at the pool for contact page hero"><figcaption class="caption-chip">We welcome sponsorship, collaboration, and project inquiries.</figcaption></figure>
+  <main id="main">
+    <section class="ct-intro ds-container" aria-labelledby="ct-title">
+      <h1 id="ct-title">Contact Us</h1>
+      <p class="t-lede">Reach out to us about sponsorship, collaboration, student involvement, demonstrations, or questions about our RoboSub project.</p>
     </section>
 
-    <section class="contact-section">
-      <div class="contact-card">
-        <p class="eyebrow">Direct contact</p>
-        <h2>Email us</h2>
-        <p>For sponsorship, recruiting, collaboration, or project questions, email us directly.</p>
-        <div class="contact-link-list">
-          <a href="mailto:Jose.Martinez@usm.edu"><span>Email</span><small>Jose.Martinez@usm.edu</small></a>
+    <section class="ct-board ds-container" aria-label="Ways to reach us">
+      <article class="ct-channel ct-channel--primary" aria-labelledby="ct-email-h">
+        <div class="ct-channel__head"><span class="ct-channel__icon" data-icon="mail" aria-hidden="true"></span>
+        <h2 class="ct-channel__title" id="ct-email-h">Email</h2></div>
+        <p class="ct-channel__value">Jose.Martinez@usm.edu</p>
+        <p class="ct-channel__note">Dr. Jose Martinez, faculty contact</p>
+        <div class="ct-subject">
+          <div class="ct-chips" role="group" aria-label="Email subject">
+            <button class="ds-chip" type="button" aria-pressed="false" data-topic="Sponsorship">Sponsorship</button>
+            <button class="ds-chip" type="button" aria-pressed="false" data-topic="Collaboration">Collaboration</button>
+            <button class="ds-chip" type="button" aria-pressed="false" data-topic="Demonstration">Demonstration</button>
+            <button class="ds-chip" type="button" aria-pressed="false" data-topic="Question">Question</button>
+          </div>
+          <p class="ct-subject__line" data-subject-line>Pick a topic to pre-fill the subject.</p>
         </div>
+        <div class="ds-actions ct-channel__actions">
+          <a class="ds-btn ds-btn--primary" href="mailto:Jose.Martinez@usm.edu" data-mail-link><span data-icon="mail"></span>Open mail</a>
+          <button class="ds-btn ds-copy" type="button" data-ds="copy" data-copy="Jose.Martinez@usm.edu" data-copy-message="Email address copied">
+            <span data-copy-idle><span data-icon="copy"></span>Copy</span><span data-copied><span data-icon="check"></span>Copied</span>
+          </button>
+          <p class="ct-clip" aria-hidden="true" data-clip-box><span data-icon="check"></span><span data-clip>Ready</span></p>
+        </div>
+      </article>
+
+      <article class="ct-channel" aria-labelledby="ct-org-h">
+        <div class="ct-channel__head"><span class="ct-channel__icon" data-icon="people" aria-hidden="true"></span>
+        <h2 class="ct-channel__title" id="ct-org-h">Student organization</h2></div>
+        <p class="ct-channel__value">Robotics and Intelligent Machines Club</p>
+        <p class="ct-channel__note">USM CampusGroups</p>
+        <div class="ds-actions ct-channel__actions">
+          <a class="ds-btn" href="https://usm.campusgroups.com/feeds?type=club&amp;type_id=72946&amp;tab=about" target="_blank" rel="noopener">Open CampusGroups<span data-icon="external"></span></a>
+        </div>
+      </article>
+
+      <article class="ct-channel" aria-labelledby="ct-ig-h">
+        <div class="ct-channel__head"><span class="ct-channel__icon" data-icon="camera" aria-hidden="true"></span>
+        <h2 class="ct-channel__title" id="ct-ig-h">Instagram</h2></div>
+        <p class="ct-channel__value">@usm.raim</p>
+        <p class="ct-channel__note">Build progress and team activity</p>
+        <div class="ds-actions ct-channel__actions">
+          <a class="ds-btn" href="https://www.instagram.com/usm.raim" target="_blank" rel="noopener">Open Instagram<span data-icon="external"></span></a>
+        </div>
+      </article>
+    </section>
+
+    <div class="ct-where ds-container">
+      <p class="ds-readout"><span data-icon="pin" aria-hidden="true"></span><span class="ds-readout__label">Wednesdays</span><span class="ds-readout__value">Ocean Engineering Lab, Lloyd Hall 113, Gulf Park</span></p>
+      <p class="ds-readout"><span data-icon="mail" aria-hidden="true"></span><span class="ds-readout__label">Mail</span><span class="ds-readout__value">Hattiesburg Campus, 118 College Drive, Hattiesburg, MS 39406</span></p>
+    </div>
+
+    <section class="ct-meet ds-container" aria-labelledby="ct-meet-h">
+      <div class="ct-meet__text">
+        <h2 id="ct-meet-h">Where we meet</h2>
+        <dl class="ds-spec">
+          <dt>Meetings</dt><dd>Weekly on Wednesdays at the Ocean Engineering Lab, Lloyd Hall 113, Gulf Park campus, with online access through Microsoft Teams.</dd>
+          <dt>Teams</dt><dd>Gulf Park (Ocean Engineering) and Hattiesburg (Computing Sciences and Computer Engineering).</dd>
+        </dl>
       </div>
-      <div class="contact-card">
-        <p class="eyebrow">Follow our work</p>
-        <h2>Social and project links</h2>
-        <p>Follow our build progress, team activity, and RoboSub updates through our public project channels.</p>
-        <div class="contact-link-list">
-          <a href="https://usm.campusgroups.com/feeds?type=club&type_id=72946&tab=about" target="_blank" rel="noopener"><span>Student organization</span><small>Robotics and Intelligent Machines Club</small></a>
-          <a href="https://www.instagram.com/usm.raim?igsh=cTNkc3l4MnQ5NDE1" target="_blank" rel="noopener"><span>Instagram</span><small>@usm.raim</small></a>
-        </div>
+      <figure class="ct-meet__photo">
+        <div class="ds-frame"><img src="assets/images/updates/oe-lab-test-tank.jpg" alt="A clear test tank on a wheeled wooden frame in the Ocean Engineering Lab" width="1600" height="900" loading="lazy" decoding="async"></div>
+        <figcaption class="ds-caption">Our test tank in the Ocean Engineering Lab</figcaption>
+      </figure>
+    </section>
+
+    <section class="ct-band ds-container" aria-label="Next steps">
+      <p class="ct-band__line">Prefer to see the robot first?</p>
+      <div class="ds-actions">
+        <a class="ds-btn ds-btn--ghost" href="robosub.html">Explore the robot <span data-icon="arrowRight"></span></a>
+        <a class="ds-btn ds-btn--ghost" href="team.html">Meet the team <span data-icon="arrowRight"></span></a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-card"><div><h2>Southern Miss Robotics - AUV</h2><address>Hattiesburg Campus<br>118 College Drive<br>Hattiesburg, MS 39406</address></div><nav class="footer-links" aria-label="Footer navigation"><a href="team.html?v=team-modern">Team</a><a href="robosub.html">RoboSub</a><a href="sponsors.html">Sponsors</a><a href="contact.html">Contact</a></nav></div></footer>
+  <footer class="ds-footer">
+    <div class="ds-container ds-footer__inner">
+      <div>
+        <p class="ds-footer__name">Southern Miss Robotics - AUV</p>
+        <address>Hattiesburg Campus<br>118 College Drive<br>Hattiesburg, MS 39406</address>
+      </div>
+      <nav aria-label="Footer">
+        <a href="team.html">Team</a>
+        <a href="robosub.html">RoboSub</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="design-system.html">Design system</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

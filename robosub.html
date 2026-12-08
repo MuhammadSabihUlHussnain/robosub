@@ -4,86 +4,326 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RoboSub | Southern Miss Robotics - AUV</title>
+  <meta name="description" content="Turn our RoboSub on a CAD turntable, follow its build from first water test to current build, and see how its software decides, how we test it and what we build next.">
   <link rel="icon" type="image/png" href="assets/usm-robotics-favicon.png">
-  <link rel="apple-touch-icon" href="assets/usm-robotics-favicon.png">
-  <link rel="stylesheet" href="CSS/style.css?v=site-modern-14">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="CSS/tokens.css?v=ds-3">
+  <link rel="stylesheet" href="CSS/base.css?v=ds-3">
+  <link rel="stylesheet" href="CSS/components.css?v=ds-3">
+  <link rel="stylesheet" href="CSS/pages/robosub.css?v=ds-3">
+  <script type="module" src="js/site.js?v=ds-3"></script>
+  <script type="module" src="js/pages/robosub.js?v=ds-3"></script>
 </head>
 <body>
-  <header class="site-header"><div class="brand-bar"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/usm-robotics-logo.png" alt="Southern Miss Robotics logo"></span><span><span class="brand-kicker">Southern Miss</span><span class="brand-name">Robotics - AUV</span></span></a><nav class="main-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="team.html?v=team-modern">Team Members</a><a class="active" href="robosub.html">RoboSub</a><a href="sponsors.html">Sponsors</a><a href="contact.html">Contact</a></nav></div></header>
+  <a class="ds-skip" href="#main">Skip to content</a>
+  <header class="ds-header">
+    <div class="ds-header__inner ds-container">
+      <a class="ds-brand" href="index.html" aria-label="Southern Miss Robotics - AUV, home">
+        <img class="ds-brand__mark" src="assets/usm-robotics-mark.png" alt="" width="48" height="48">
+        <span class="ds-brand__text"><span class="ds-brand__kicker">Southern Miss</span><span class="ds-brand__name">Robotics - AUV</span></span>
+      </a>
+      <nav class="ds-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="team.html">Team Members</a>
+        <a href="robosub.html" aria-current="page">RoboSub</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-  <main>
-    <section class="page-hero">
-      <div class="page-hero-copy"><p class="eyebrow">Robot build story</p><h1>From Scratch to Our Current RoboSub</h1><p>We started with a simple test platform and built toward a more complete autonomous underwater vehicle through CAD, fabrication, electronics integration, software development, and pool testing.</p></div>
-      <figure class="page-hero-media"><img src="assets/images/robosub_website_sorted_assets/01_homepage/home_hero_final_robot_pool_front.jpg" alt="Current Southern Miss Robotics - AUV robot at the pool"><figcaption class="caption-chip">Our current robot reflects the lessons from each prototype, bench test, and pool session.</figcaption></figure>
+  <main id="main">
+    <section class="rs-hero ds-container" aria-labelledby="rs-title">
+      <svg class="rs-leads" aria-hidden="true" focusable="false"><line data-lead="thrusters"/><line data-lead="camera"/><line data-lead="hull"/><line data-lead="frame"/></svg>
+      <div class="rs-hero__copy">
+        <h1 id="rs-title">From Scratch to Our Current RoboSub</h1>
+        <p class="t-lede">We started with a simple test platform and built toward a more complete autonomous underwater vehicle through CAD, fabrication, electronics integration, software development, and pool testing.</p>
+      </div>
+
+      <div class="rs-hero__stage">
+        <div class="rs-stage ds-grid-bg" data-stage tabindex="0" role="group" aria-label="Robot model, use arrow keys to turn">
+          <!-- 3D HOOK: a future 3D model plugs in here. When the team supplies one, set
+               data-model-src="assets/models/robot.glb" on this element; js/pages/robosub.js
+               reads it (see initModel) and will mount the viewer in place of the three renders. -->
+          <div class="rs-stage__ring" aria-hidden="true"><span class="rs-stage__disc"></span><span class="rs-stage__notch"></span></div>
+          <img class="rs-stage__view" data-view src="assets/images/web/cad/turntable-iso.jpg" alt="Robot CAD render, isometric view" width="1000" height="940" fetchpriority="high" decoding="async" draggable="false">
+          <img class="rs-stage__view" data-view src="assets/images/web/cad/turntable-angle.jpg" alt="Robot CAD render, angle view" width="1000" height="940" decoding="async" draggable="false">
+          <img class="rs-stage__view" data-view src="assets/images/web/cad/turntable-front.jpg" alt="Robot CAD render, front view" width="1000" height="940" decoding="async" draggable="false">
+          <span class="rs-hot" data-part="thrusters" data-view="0" data-x="56.5" data-y="24.5" aria-hidden="true"></span><span class="rs-hot" data-part="thrusters" data-view="1" data-x="65" data-y="45" aria-hidden="true"></span><span class="rs-hot" data-part="thrusters" data-view="2" data-x="70" data-y="40" aria-hidden="true"></span><span class="rs-hot" data-part="camera" data-view="0" data-x="29" data-y="60" aria-hidden="true"></span><span class="rs-hot" data-part="camera" data-view="1" data-x="60" data-y="65" aria-hidden="true"></span><span class="rs-hot" data-part="camera" data-view="2" data-x="53" data-y="45" aria-hidden="true"></span><span class="rs-hot" data-part="hull" data-view="0" data-x="58" data-y="58" aria-hidden="true"></span><span class="rs-hot" data-part="hull" data-view="1" data-x="55" data-y="73" aria-hidden="true"></span><span class="rs-hot" data-part="hull" data-view="2" data-x="64" data-y="56" aria-hidden="true"></span><span class="rs-hot" data-part="frame" data-view="0" data-x="48" data-y="85" aria-hidden="true"></span><span class="rs-hot" data-part="frame" data-view="1" data-x="68" data-y="79" aria-hidden="true"></span><span class="rs-hot" data-part="frame" data-view="2" data-x="53" data-y="61" aria-hidden="true"></span>
+          <p class="rs-stage__hint ds-readout ds-readout--boxed" data-hint><span data-icon="turn"></span><span>Drag to turn</span></p>
+          <p class="rs-stage__view-name ds-readout"><span class="ds-readout__label">View</span><span class="ds-readout__value" data-view-name>ISO</span></p>
+        </div>
+        <div class="ds-segmented rs-dial" role="group" aria-label="Robot view" data-dial>
+          <button class="ds-chip" type="button" aria-pressed="true" data-index="0">Iso</button>
+          <button class="ds-chip" type="button" aria-pressed="false" data-index="1">Angle</button>
+          <button class="ds-chip" type="button" aria-pressed="false" data-index="2">Front</button>
+        </div>
+      </div>
+
+      <ul class="rs-callouts" aria-label="Robot subsystems">
+        <li><button class="ds-callout rs-callout" type="button" data-part="thrusters" aria-pressed="false">Thrusters<small>We plan thruster placement in CAD before we cut new parts.</small></button></li>
+        <li><button class="ds-callout rs-callout" type="button" data-part="camera" aria-pressed="false">Camera housing<small>We tested camera position on the PVC prototype first.</small></button></li>
+        <li><button class="ds-callout rs-callout" type="button" data-part="hull" aria-pressed="false">Hull<small>CAD sets the hull position and the electronics layout.</small></button></li>
+        <li><button class="ds-callout rs-callout" type="button" data-part="frame" aria-pressed="false">Frame<small>Frame geometry gives us access, mounting, and easy service between tests.</small></button></li>
+      </ul>
+
+      <nav class="rs-film" aria-label="Build phases">
+        <ol>
+<li><a class="rs-film__item" href="#phase-1" aria-label="Phase 1: First water test"><span class="ds-frame ds-frame--plain rs-film__thumb"><img src="assets/images/web/roadmap_01_phase0_water_test.jpg" alt="" width="1179" height="2556" loading="lazy" decoding="async"></span><span class="ds-readout"><span class="ds-readout__value">01</span></span></a></li>
+<li><a class="rs-film__item" href="#phase-2" aria-label="Phase 2: PVC prototype"><span class="ds-frame ds-frame--plain rs-film__thumb"><img src="assets/images/web/roadmap_02_early_phase_prototype_pvc_camera.jpg" alt="" width="1289" height="1180" loading="lazy" decoding="async"></span><span class="ds-readout"><span class="ds-readout__value">02</span></span></a></li>
+<li><a class="rs-film__item" href="#phase-3" aria-label="Phase 3: Electronics bring-up"><span class="ds-frame ds-frame--plain rs-film__thumb"><img src="assets/images/web/roadmap_03_electronics_thruster_wiring.jpg" alt="" width="1600" height="2134" loading="lazy" decoding="async"></span><span class="ds-readout"><span class="ds-readout__value">03</span></span></a></li>
+<li><a class="rs-film__item" href="#phase-4" aria-label="Phase 4: Frame fabrication"><span class="ds-frame ds-frame--plain rs-film__thumb"><img src="assets/images/web/roadmap_07_frame_parts_cutting.jpg" alt="" width="1600" height="2134" loading="lazy" decoding="async"></span><span class="ds-readout"><span class="ds-readout__value">04</span></span></a></li>
+<li><a class="rs-film__item" href="#phase-5" aria-label="Phase 5: Lab assembly"><span class="ds-frame ds-frame--plain rs-film__thumb"><img src="assets/images/web/roadmap_08_current_parts_lab_assembly.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async"></span><span class="ds-readout"><span class="ds-readout__value">05</span></span></a></li>
+<li><a class="rs-film__item" href="#phase-6" aria-label="Phase 6: CAD refinement"><span class="ds-frame ds-frame--plain rs-film__thumb"><img src="assets/images/web/roadmap_09_cad_model_done_current_parts.jpg" alt="" width="1600" height="706" loading="lazy" decoding="async"></span><span class="ds-readout"><span class="ds-readout__value">06</span></span></a></li>
+<li><a class="rs-film__item" href="#phase-7" aria-label="Phase 7: Current build"><span class="ds-frame ds-frame--plain rs-film__thumb"><img src="assets/images/web/roadmap_12_final_robot_pool_front.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async"></span><span class="ds-readout"><span class="ds-readout__value">07</span></span></a></li>
+        </ol>
+      </nav>
     </section>
 
-    <section class="roadmap-section">
-      <div class="section-head"><p class="eyebrow">Build journey</p><h2>How we got here</h2><p>Our robot did not appear all at once. We worked through small test rigs, early frame concepts, electronics bring-up, CAD revisions, fabrication, and pool validation.</p></div>
-      <div class="timeline-grid" aria-label="RoboSub build journey">
-        <article class="timeline-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/02_roadmap_build_journey/roadmap_01_phase0_water_test.png" alt="Phase 0 robot in the water"><div><h3>1. First water test</h3><p>We began by proving that a simple platform could float, move, and survive a controlled pool test.</p></div></article>
-        <article class="timeline-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/02_roadmap_build_journey/roadmap_02_early_phase_prototype_pvc_camera.jpg" alt="Early PVC prototype with camera setup"><div><h3>2. PVC prototype</h3><p>We built an early body to test camera position, basic structure, wiring paths, and how components fit together.</p></div></article>
-        <article class="timeline-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/02_roadmap_build_journey/roadmap_03_electronics_thruster_wiring.jpg" alt="Electronics and thruster wiring on a bench"><div><h3>3. Electronics bring-up</h3><p>We connected ESCs, thrusters, power, and control hardware on the bench before trusting the system in water.</p></div></article>
-        <article class="timeline-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/02_roadmap_build_journey/roadmap_07_frame_parts_cutting.jpg" alt="Cut frame parts during fabrication"><div><h3>4. Frame fabrication</h3><p>We cut and prepared frame pieces so the vehicle could move beyond temporary prototype geometry.</p></div></article>
-        <article class="timeline-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/02_roadmap_build_journey/roadmap_08_current_parts_lab_assembly.jpg" alt="Current parts being assembled in the lab"><div><h3>5. Lab assembly</h3><p>We assembled the current parts, checked clearances, and made the robot easier to service between tests.</p></div></article>
-        <article class="timeline-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/02_roadmap_build_journey/roadmap_09_cad_model_done_current_parts.png" alt="Completed CAD model of current robot"><div><h3>6. CAD refinement</h3><p>We used CAD to capture the current design and guide the next frame, mount, and packaging decisions.</p></div></article>
-        <article class="timeline-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/02_roadmap_build_journey/roadmap_12_final_robot_pool_front.jpg" alt="Current robot poolside front view"><div><h3>7. Current build</h3><p>We brought the current robot poolside to evaluate the complete system as a vehicle, not just separate parts.</p></div></article>
+    <section class="rs-block ds-container" id="build-journey" aria-labelledby="journey-h">
+      <div class="ds-section-head">
+        <h2 id="journey-h">How we got here</h2>
+        <p class="t-lede">Our robot did not appear all at once. We worked through small test rigs, early frame concepts, electronics bring-up, CAD revisions, fabrication, and pool validation.</p>
+      </div>
+      <ol class="rs-timeline">
+        <li class="rs-phase" id="phase-1">
+          <div class="rs-phase__text">
+            <h3>First water test <span class="rs-phase__no ds-readout"><span class="ds-readout__value">01 / 07</span></span></h3>
+            <p class="t-body">We began by proving that a simple platform could float, move, and survive a controlled pool test.</p>
+          </div>
+          <figure class="rs-phase__media rs-phase__media--p">
+            <div class="ds-frame"><img src="assets/images/web/roadmap_01_phase0_water_test.jpg" alt="Phase 0 robot in the water" width="1179" height="2556" loading="lazy" decoding="async"></div>
+          </figure>
+        </li>
+        <li class="rs-phase" id="phase-2">
+          <div class="rs-phase__text">
+            <h3>PVC prototype <span class="rs-phase__no ds-readout"><span class="ds-readout__value">02 / 07</span></span></h3>
+            <p class="t-body">We built an early body to test camera position, basic structure, wiring paths, and how components fit together.</p>
+          </div>
+          <figure class="rs-phase__media rs-phase__media--l">
+            <div class="ds-frame"><img src="assets/images/web/roadmap_02_early_phase_prototype_pvc_camera.jpg" alt="Early PVC prototype with camera setup" width="1289" height="1180" loading="lazy" decoding="async"></div>
+          </figure>
+        </li>
+        <li class="rs-phase" id="phase-3">
+          <div class="rs-phase__text">
+            <h3>Electronics bring-up <span class="rs-phase__no ds-readout"><span class="ds-readout__value">03 / 07</span></span></h3>
+            <p class="t-body">We connected ESCs, thrusters, power, and control hardware on the bench before trusting the system in water.</p>
+          </div>
+          <figure class="rs-phase__media rs-phase__media--p">
+            <div class="ds-frame"><img src="assets/images/web/roadmap_03_electronics_thruster_wiring.jpg" alt="Electronics and thruster wiring on a bench" width="1600" height="2134" loading="lazy" decoding="async"></div>
+          </figure>
+        </li>
+        <li class="rs-phase" id="phase-4">
+          <div class="rs-phase__text">
+            <h3>Frame fabrication <span class="rs-phase__no ds-readout"><span class="ds-readout__value">04 / 07</span></span></h3>
+            <p class="t-body">We cut and prepared frame pieces so the vehicle could move beyond temporary prototype geometry.</p>
+          </div>
+          <figure class="rs-phase__media rs-phase__media--p">
+            <div class="ds-frame"><img src="assets/images/web/roadmap_07_frame_parts_cutting.jpg" alt="Cut frame parts during fabrication" width="1600" height="2134" loading="lazy" decoding="async"></div>
+          </figure>
+        </li>
+        <li class="rs-phase" id="phase-5">
+          <div class="rs-phase__text">
+            <h3>Lab assembly <span class="rs-phase__no ds-readout"><span class="ds-readout__value">05 / 07</span></span></h3>
+            <p class="t-body">We assembled the current parts, checked clearances, and made the robot easier to service between tests.</p>
+          </div>
+          <figure class="rs-phase__media rs-phase__media--l">
+            <div class="ds-frame"><img src="assets/images/web/roadmap_08_current_parts_lab_assembly.jpg" alt="Current parts being assembled in the lab" width="1600" height="1200" loading="lazy" decoding="async"></div>
+          </figure>
+        </li>
+        <li class="rs-phase" id="phase-6">
+          <div class="rs-phase__text">
+            <h3>CAD refinement <span class="rs-phase__no ds-readout"><span class="ds-readout__value">06 / 07</span></span></h3>
+            <p class="t-body">We used CAD to capture the current design and guide the next frame, mount, and packaging decisions.</p>
+          </div>
+          <figure class="rs-phase__media rs-phase__media--w">
+            <div class="ds-frame"><img src="assets/images/web/roadmap_09_cad_model_done_current_parts.jpg" alt="Completed CAD model of current robot" width="1600" height="706" loading="lazy" decoding="async"></div>
+          </figure>
+        </li>
+        <li class="rs-phase" id="phase-7">
+          <div class="rs-phase__text">
+            <h3>Current build <span class="rs-phase__no ds-readout"><span class="ds-readout__value">07 / 07</span></span></h3>
+            <p class="t-body">We brought the current robot poolside to evaluate the complete system as a vehicle, not just separate parts.</p>
+          </div>
+          <figure class="rs-phase__media rs-phase__media--l">
+            <div class="ds-frame"><img src="assets/images/web/roadmap_12_final_robot_pool_front.jpg" alt="Current robot poolside front view" width="1600" height="1200" loading="lazy" decoding="async"></div>
+          </figure>
+        </li>
+      </ol>
+      <p class="rs-timeline__end t-title">We competed at RoboSub 2026 in Irvine, California, in summer 2026.</p>
+    </section>
+
+    <section class="rs-block ds-container" id="how-it-decides" aria-labelledby="decides-h">
+      <div class="ds-section-head">
+        <h2 id="decides-h">How it decides</h2>
+        <p class="t-lede">A camera sees, a detector names what it sees, and a small chain of nodes turns that into thrust. We keep each step separate so we can test and replace one at a time.</p>
+      </div>
+
+      <ol class="rs-pipe" aria-label="Autonomy pipeline, from camera to thrusters">
+        <li class="rs-pipe__node"><strong>Camera</strong><span>Video from the robot</span></li>
+        <li class="rs-pipe__node"><strong>YOLO detection</strong><span>NCNN, on board</span></li>
+        <li class="rs-pipe__node"><strong>gate_decider</strong><span>Left or right, stability filter, decision lock</span></li>
+        <li class="rs-pipe__node"><strong>approach_controller</strong><span>Behaviour layer</span></li>
+        <li class="rs-pipe__node rs-pipe__node--topic"><strong>/motor_cmd</strong><span>FWD, STOP, LEFT, RIGHT, UP, DOWN</span></li>
+        <li class="rs-pipe__node"><strong>motordriver_hw</strong><span>ESC PWM</span></li>
+        <li class="rs-pipe__node"><strong>Thrusters</strong><span>Move the robot</span></li>
+      </ol>
+
+      <div class="rs-soft">
+        <div class="rs-soft__copy">
+          <dl class="ds-spec">
+            <dt>Middleware</dt><dd>ROS 2</dd>
+            <dt>Perception</dt><dd>YOLO with NCNN</dd>
+            <dt>Flight controller</dt><dd>ArduSub with MAVROS</dd>
+            <dt>Simulation</dt><dd>Gazebo</dd>
+            <dt>Motor control</dt><dd>ESC PWM (moved from L298N drivers in February 2026)</dd>
+          </dl>
+          <h3>Planned wet-test behaviour</h3>
+          <ol class="rs-steps">
+            <li>Move forward until the robot detects the gate.</li>
+            <li>Make a stable left or right decision.</li>
+            <li>Commit through the gate on a timer.</li>
+            <li>Turn around.</li>
+            <li>Stand by with depth hold.</li>
+          </ol>
+          <p class="t-body">In a March 2026 object-follow test, the robot tracked an object with YOLO and steered forward and yaw from its position. It judged distance from how much of the frame the object filled, and fell back to neutral when it lost it.</p>
+          <p class="t-body">Detection was reliable at about 3 ft with letter-size printed signs in testing.</p>
+        </div>
+        <div class="rs-soft__media">
+          <figure>
+            <div class="ds-frame"><img src="assets/images/web/software_01_object_detection_test_screenshot.jpg" alt="Screenshot of the object detection test" width="1179" height="2556" loading="lazy" decoding="async"></div>
+            <figcaption class="ds-caption"><strong>Detection test</strong> A screenshot from our object detection test.</figcaption>
+          </figure>
+          <figure>
+            <div class="ds-frame"><img src="assets/images/web/software_03_underwater_detection_test.jpg" alt="Underwater detection test image" width="1600" height="2134" loading="lazy" decoding="async"></div>
+            <figcaption class="ds-caption"><strong>Underwater view</strong> We review in-water visuals for perception and behavior work.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="split-section compact-media-section">
-      <div class="section-copy"><p class="eyebrow">Phase 0</p><h2>We started by learning what the water would tell us</h2><p>Our first platform was intentionally simple. It helped us see how flotation, drag, camera placement, cables, and thrusters behaved in the pool before we committed to a more refined frame.</p></div>
-      <figure class="media-card compact-media"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/05_navionics_software_page/software_02_underwater_test_view.png" alt="Underwater view of Phase 0 pool testing"></figure>
-    </section>
-
-    <section class="gallery-section">
-      <div class="section-head"><p class="eyebrow">Prototype foundation</p><h2>Early structure, camera, and thruster work</h2><p>These first builds gave us something real to test, break down, and improve.</p></div>
-      <div class="gallery-grid">
-        <figure class="image-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/02_roadmap_build_journey/roadmap_02_early_phase_prototype_pvc_camera.jpg" alt="Early PVC robot with camera setup"><figcaption><strong>Early body</strong> We used the PVC frame to learn packaging and camera placement.</figcaption></figure>
-        <figure class="image-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/04_mechanical_page/mechanical_06_phase1_mechanical_assembly.jpg" alt="Phase 1 mechanical assembly"><figcaption><strong>Phase 1 assembly</strong> We combined camera, flotation, thrusters, and frame hardware into a working prototype.</figcaption></figure>
-        <figure class="image-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/05_navionics_software_page/navionics_03_thruster_or_cable_closeup.jpg" alt="Thruster or cable closeup"><figcaption><strong>Connection details</strong> We checked cable routing and thruster hardware close to the waterline.</figcaption></figure>
+    <section class="rs-block ds-container rs-wet" id="wet-test" aria-labelledby="wet-h">
+      <div class="rs-wet__copy">
+        <h2 id="wet-h">Pool testing in motion</h2>
+        <p class="t-lede">This wet-test video shows the robot in the water so we can review movement, response, and system behavior between build cycles.</p>
+      </div>
+      <div class="ds-video rs-wet__video" data-ds="video" data-state="idle">
+        <video preload="none" playsinline poster="assets/videos/wet-test-poster.jpg" data-src="assets/videos/wet-test.mp4" aria-label="Wet test in the pool" width="622" height="480"></video>
+        <button class="ds-video__play" type="button" aria-label="Play video" data-video="play"></button>
+        <div class="ds-video__bar">
+          <button class="ds-icon-btn" type="button" data-video="toggle" aria-label="Play video"></button>
+          <input class="ds-range" type="range" min="0" max="1000" value="0" aria-label="Seek" data-video="seek">
+          <span class="ds-video__time t-readout" data-video="time">0:00 / 0:00</span>
+          <button class="ds-icon-btn" type="button" data-video="mute" aria-label="Mute" aria-pressed="false"></button>
+          <button class="ds-icon-btn" type="button" data-video="fullscreen" aria-label="Full screen"></button>
+        </div>
       </div>
     </section>
 
-    <section class="split-section">
-      <figure class="media-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/05_navionics_software_page/navionics_01_electronics_wiring_layout.jpg" alt="Electronics wiring and ESC integration layout"></figure>
-      <div class="section-copy"><p class="eyebrow">Electronics and controls</p><h2>We built the nervous system on the bench first</h2><p>Before pool testing, we brought up ESCs, thrusters, wiring, compute hardware, and power distribution in the lab. That bench work lets us isolate electrical and control issues before they become water-test problems.</p></div>
-    </section>
+    <section class="rs-block ds-container" id="mechanical-electronics" aria-labelledby="mech-h">
+      <div class="ds-section-head">
+        <h2 id="mech-h">Mechanical and electronics</h2>
+        <p class="t-lede">As the robot matured, we shifted from temporary structure to a more intentional frame with better access, mounting, and durability. These first builds gave us something real to test, break down, and improve.</p>
+      </div>
+      <div class="rs-gallery">
+        <figure class="rs-tile rs-tile--a">
+          <div class="ds-frame"><img src="assets/images/web/mechanical_06_phase1_mechanical_assembly.jpg" alt="Phase 1 mechanical assembly" width="1600" height="1200" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption"><strong>Phase 1 assembly</strong> We combined camera, flotation, thrusters, and frame hardware into a working prototype.</figcaption>
+        </figure>
+        <figure class="rs-tile rs-tile--b">
+          <div class="ds-frame"><img src="assets/images/web/roadmap_02_early_phase_prototype_pvc_camera.jpg" alt="Early PVC robot with camera setup" width="1289" height="1180" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption"><strong>Early body</strong> We used the PVC frame to learn packaging and camera placement.</figcaption>
+        </figure>
+        <figure class="rs-tile rs-tile--c">
+          <div class="ds-frame"><img src="assets/images/web/navionics_03_thruster_or_cable_closeup.jpg" alt="Thruster or cable closeup" width="1600" height="2134" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption"><strong>Connection details</strong> We checked cable routing and thruster hardware close to the waterline.</figcaption>
+        </figure>
 
-    <section class="gallery-section">
-      <div class="section-head"><p class="eyebrow">Mechanical development</p><h2>From cut parts to a serviceable frame</h2><p>As the robot matured, we shifted from temporary structure to a more intentional frame with better access, mounting, and durability.</p></div>
-      <div class="gallery-grid">
-        <figure class="image-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/04_mechanical_page/mechanical_04_cut_frame_parts.jpg" alt="Cut frame parts"><figcaption><strong>Cut parts</strong> We prepared frame pieces for the next physical build.</figcaption></figure>
-        <figure class="image-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/04_mechanical_page/mechanical_02_frame_side_profile.jpg" alt="Frame side profile"><figcaption><strong>Side profile</strong> We checked the basic frame geometry before adding more systems.</figcaption></figure>
-        <figure class="image-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/04_mechanical_page/mechanical_05_lab_assembly_current_parts.jpg" alt="Current parts in lab assembly"><figcaption><strong>Current assembly</strong> We brought mounts, thrusters, and frame pieces into one serviceable platform.</figcaption></figure>
+        <div class="rs-gallery__note">
+          <h3>We built the nervous system on the bench first</h3>
+          <p class="t-body">Before pool testing, we brought up ESCs, thrusters, wiring, compute hardware, and power distribution in the lab. That bench work lets us isolate electrical and control issues before they become water-test problems.</p>
+        </div>
+        <figure class="rs-tile rs-tile--d">
+          <div class="ds-frame"><img src="assets/images/web/navionics_01_electronics_wiring_layout.jpg" alt="Electronics wiring and ESC integration layout" width="1600" height="2134" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption"><strong>Wiring layout</strong> ESC and wiring integration on the bench.</figcaption>
+        </figure>
+        <figure class="rs-tile rs-tile--e">
+          <div class="ds-frame"><img src="assets/images/web/mechanical_04_cut_frame_parts.jpg" alt="Cut frame parts" width="1600" height="2134" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption"><strong>Cut parts</strong> We prepared frame pieces for the next physical build.</figcaption>
+        </figure>
+        <figure class="rs-tile rs-tile--f">
+          <div class="ds-frame"><img src="assets/images/web/mechanical_02_frame_side_profile.jpg" alt="Frame side profile" width="1600" height="1200" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption"><strong>Side profile</strong> We checked the basic frame geometry before adding more systems.</figcaption>
+        </figure>
+        <figure class="rs-tile rs-tile--g">
+          <div class="ds-frame"><img src="assets/images/web/mechanical_05_lab_assembly_current_parts.jpg" alt="Current parts in lab assembly" width="1600" height="1200" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption"><strong>Current assembly</strong> We brought mounts, thrusters, and frame pieces into one serviceable platform.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="video-showcase-section" aria-labelledby="wet-test-video-heading">
-      <div class="section-head"><p class="eyebrow">Wet test</p><h2 id="wet-test-video-heading">Pool testing in motion</h2><p>This wet-test video shows the robot in the water so we can review movement, response, and system behavior between build cycles.</p></div>
-      <figure class="video-tile video-tile-featured">
-        <video controls preload="metadata" playsinline poster="assets/images/robosub_website_sorted_assets/07_video_testing_media/frame_pool_thruster_test_frame_01.jpg">
-          <source src="assets/videos/wet-test.mov">
-          Your browser does not support the video tag.
-        </video>
-        <figcaption><strong>Wet-test footage</strong> Pool testing helps the team validate real-world behavior beyond bench checks.</figcaption>
-      </figure>
+    <section class="rs-block ds-container rs-next" id="in-progress" aria-labelledby="next-h">
+      <div class="rs-next__head ds-section-head">
+        <h2 id="next-h">What we are building next</h2>
+        <p class="ds-readout ds-readout--boxed"><span class="ds-readout__label">Status</span><span class="ds-readout__value">In progress</span></p>
+        <p class="t-lede">None of this is finished. It is the work we have under way.</p>
+      </div>
+      <div class="rs-next__plates">
+        <figure>
+          <div class="ds-grid-bg rs-next__grid"><img src="assets/images/web/cad/front-detail.png" alt="Front detail of the robot in CAD" width="706" height="338" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption"><strong>Front detail</strong></figcaption>
+        </figure>
+        <figure>
+          <div class="ds-grid-bg rs-next__grid"><img src="assets/images/web/cad/full.png" alt="Full CAD render of the current robot" width="876" height="560" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption"><strong>Full model</strong> The CAD model guides the next frame, mount, and packaging decisions.</figcaption>
+        </figure>
+      </div>
+      <dl class="ds-spec">
+        <dt>Launcher</dt><dd>A remote-triggered torpedo launcher that mounts on the robot, adapted from a handheld launcher.</dd>
+        <dt>Dropper</dt><dd>A dropper for the robot.</dd>
+        <dt>Arm</dt><dd>A robotic arm.</dd>
+        <dt>Mounts and trays</dt><dd>A new electronics tray, battery tray, battery hull mount and stereo camera hull mount.</dd>
+        <dt>Stereo camera</dt><dd>A ZED stereo camera whose IMU will feed ArduSub.</dd>
+        <dt>Buoyancy</dt><dd>A study of how much power a buoyancy control mechanism saves.</dd>
+      </dl>
     </section>
 
-    <section class="split-section">
-      <div class="section-copy"><p class="eyebrow">CAD model</p><h2>We use CAD to make the next build cleaner</h2><p>The CAD model documents what we have learned from fabrication and pool testing. It helps us plan thruster placement, hull position, electronics access, and future sensor mounts before we cut new parts.</p></div>
-      <figure class="media-card cad-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/03_cad_robot_design/cad_08_full_current_robot_cad.png" alt="Full current RoboSub CAD model"></figure>
-    </section>
-
-    <section class="gallery-section">
-      <div class="section-head"><p class="eyebrow">Current system</p><h2>Where the robot is now</h2><p>Our current platform brings together the physical frame, propulsion, electronics, and software workflow into a robot we can test as a complete vehicle.</p></div>
-      <div class="current-system-window">
-        <figure class="image-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/04_mechanical_page/mechanical_08_final_build_pool_front.jpg" alt="Final build front view at the pool"><figcaption><strong>Poolside front view</strong> Our current robot after assembly and pool preparation.</figcaption></figure>
-        <figure class="image-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/04_mechanical_page/mechanical_09_final_build_pool_side.jpg" alt="Final build side view at the pool"><figcaption><strong>Side view</strong> We check access, trim, and component layout between runs.</figcaption></figure>
-        <figure class="image-card"><img loading="lazy" src="assets/images/robosub_website_sorted_assets/05_navionics_software_page/software_03_underwater_detection_test.jpg" alt="Underwater detection test image"><figcaption><strong>Underwater view</strong> We review in-water visuals for perception and behavior work.</figcaption></figure>
+    <section class="rs-block ds-container" id="robot-now" aria-labelledby="now-h">
+      <div class="ds-section-head">
+        <h2 id="now-h">Where the robot is now</h2>
+        <p class="t-lede">Our current platform brings together the physical frame, propulsion, electronics, and software workflow into a robot we can test as a complete vehicle.</p>
+      </div>
+      <div class="rs-now">
+        <figure class="rs-tile ">
+          <div class="ds-frame"><img src="assets/images/web/mechanical_08_final_build_pool_front.jpg" alt="Final build front view at the pool" width="1600" height="1200" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption"><strong>Poolside front view</strong> Our current robot after assembly and pool preparation.</figcaption>
+        </figure>
+        <figure class="rs-tile ">
+          <div class="ds-frame"><img src="assets/images/web/mechanical_09_final_build_pool_side.jpg" alt="Final build side view at the pool" width="1600" height="1200" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption"><strong>Side view</strong> We check access, trim, and component layout between runs.</figcaption>
+        </figure>
+        <figure class="rs-tile ">
+          <div class="ds-frame"><img src="assets/images/web/software_03_underwater_detection_test.jpg" alt="Underwater detection test image" width="1600" height="2134" loading="lazy" decoding="async"></div>
+          <figcaption class="ds-caption"><strong>Underwater view</strong> We review in-water visuals for perception and behavior work.</figcaption>
+        </figure>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-card"><div><h2>Southern Miss Robotics - AUV</h2><address>Hattiesburg Campus<br>118 College Drive<br>Hattiesburg, MS 39406</address></div><nav class="footer-links" aria-label="Footer navigation"><a href="team.html?v=team-modern">Team</a><a href="robosub.html">RoboSub</a><a href="sponsors.html">Sponsors</a><a href="contact.html">Contact</a></nav></div></footer>
+  <footer class="ds-footer">
+    <div class="ds-container ds-footer__inner">
+      <div>
+        <p class="ds-footer__name">Southern Miss Robotics - AUV</p>
+        <address>Hattiesburg Campus<br>118 College Drive<br>Hattiesburg, MS 39406</address>
+      </div>
+      <nav aria-label="Footer">
+        <a href="team.html">Team</a>
+        <a href="robosub.html" aria-current="page">RoboSub</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="contact.html">Contact</a>
+        <a href="design-system.html">Design system</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
